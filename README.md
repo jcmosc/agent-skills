@@ -20,6 +20,7 @@ Claude loads a skill when it's relevant to your task. You can also run one yours
 | Skill                                                                  | Use it for                                |
 | ---------------------------------------------------------------------- | ----------------------------------------- |
 | [`swift-conventions`](plugins/swift/skills/swift-conventions/SKILL.md) | Writing, editing and reviewing Swift code |
+| [`swift-feedback`](plugins/swift/skills/swift-feedback/SKILL.md) | Turning feedback on Swift code into rules in the other skills |
 
 ## Use with other agents
 
