@@ -1,0 +1,186 @@
+# Types and Data Modeling
+
+Choose representations that let the compiler check what a value can be. A string or a raw number that could hold anything moves errors from compile time to run time and makes the code harder to read.
+
+## Closed sets are enums; open sets are data
+
+- If the system fixes the set of values, use a closed `enum`.
+- If users can extend the set, model it as data, such as a string-backed name or a dictionary keyed by name, not as an enum.
+- If there is a known set plus free-form values, use an enum with a case for each known value and a `custom(String)` case.
+
+```swift
+// AVOID
+func setFontFamily(_ family: String)
+```
+
+```swift
+// PREFER
+enum FontFamily: Hashable {
+    case serif
+    case sansSerif
+    case monospace
+    case custom(String)
+}
+```
+
+Keep an enum exhaustive over its category. If a change means it no longer covers every member, rework the API until it does.
+
+## Give distinct forms distinct cases
+
+Give each distinct form of a value its own case rather than one catch-all case. Conversely, collapse a singular case into its list case when the singular is just a list of one.
+
+```swift
+// AVOID: `single` is just `list` with one element.
+enum FallbackFonts {
+    case single(String)
+    case list([String])
+}
+```
+
+```swift
+// PREFER
+enum FallbackFonts {
+    case names([String])
+}
+```
+
+When modeling a value defined by a specification, cover every form the specification supports, not only the one you need right now. Name cases after the specification's grammar, and prefer flat associated values to nested cases.
+
+## Use domain value types, not primitives
+
+Use the domain's existing value types instead of `Double` or `String`, so units, formatting, and descriptions are reused rather than reimplemented.
+
+```swift
+// AVOID
+struct Shadow {
+    var x: Double
+    var y: Double
+    var blur: Double
+    var color: String
+}
+```
+
+```swift
+// PREFER
+struct Shadow {
+    var x: Length
+    var y: Length
+    var blur: Length
+    var color: Color
+}
+```
+
+Label every argument of a multi-component initializer, and name the labels after the components, not after the encoding (`lightness:chroma:hue:`, not `lch:`).
+
+## Model structure as typed fields
+
+Don't pre-serialize structured data into a string. Store each part as its own typed field.
+
+```swift
+// AVOID
+let key = "button.background.hover"
+```
+
+```swift
+// PREFER
+struct StyleKey: Hashable {
+    var component: Component
+    var part: Part
+    var state: InteractionState
+}
+```
+
+For polymorphic data, use an explicit discriminator, such as an enum case, so consumers never have to inspect a value's shape to work out its kind.
+
+## Encode structural distinctions in types
+
+If one element is treated differently from the rest, say so in the type instead of special-casing an index in the logic. Use `Collection.Index` rather than ad-hoc position types. Consider `InlineArray` or a small wrapper to make length invariants between parallel arrays visible.
+
+```swift
+// AVOID: Every reader has to know that the first element is the default.
+struct Cascade<Value> {
+    var values: [Value]
+}
+```
+
+```swift
+// PREFER
+struct Cascade<Value> {
+    var base: Value
+    var overrides: [Override]
+}
+```
+
+Where it simplifies the model, treat "unset" as an ordinary case rather than maintaining a parallel concept alongside it.
+
+## Use Optional, not sentinel cases
+
+Model "no value" with `Optional`. Don't add sentinel cases such as `unspecified` or `none` to every conforming type. See `environment.md` for environment defaults.
+
+## Nest types where they belong
+
+Nest a type under the type that defines its meaning (`Map.Layer.Name`, not a top-level `MapLayerName`). Nest family-specific companion types, such as a resolved form, inside each owning type rather than sharing one top-level type across families.
+
+For alternative internal representations of a public type, use a private or internal enum named `Storage`.
+
+```swift
+public struct Gradient {
+    enum Storage {
+        case stops([Stop])
+        case preset(Preset)
+    }
+
+    let storage: Storage
+}
+```
+
+Prefer dictionaries keyed by name over arrays when data will be merged or overridden.
+
+## Don't store what can be derived
+
+Compute derivable values on demand. Don't cache a value that is cheap to compute, or one derivable from an index or position, unless there is a measured need. Don't store closures that are set the same way by every initializer; use a method instead. Don't add a per-instance property for a value that is the same for every instance; use a static constant.
+
+```swift
+// AVOID: `offset` is always `index * stride` and can drift out of sync.
+struct Cursor {
+    var index: Int
+    var offset: Int
+}
+```
+
+```swift
+// PREFER
+struct Cursor {
+    var index: Int
+    var offset: Int { index * Self.stride }
+}
+```
+
+Don't keep a second typed reference to an object you already hold. Cast it at the point of use instead (`if let source = base as? any NamedFontSource`).
+
+## Mutate copies of value types
+
+To change one property of a value, copy it into a `var` and mutate it rather than reconstructing the whole value.
+
+```swift
+// AVOID
+let style = Style(fill: base.fill, stroke: newStroke, opacity: base.opacity)
+```
+
+```swift
+// PREFER
+var style = base
+style.stroke = newStroke
+```
+
+## Write `any` for existentials
+
+Enable the `ExistentialAny` upcoming feature and write `any` on every existential type.
+
+```swift
+// Package.swift
+swiftSettings: [.enableUpcomingFeature("ExistentialAny")]
+
+// Source
+var renderer: any Renderer
+```

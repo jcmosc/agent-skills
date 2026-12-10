@@ -1,0 +1,14 @@
+{
+  "name": "jcmosc-agent-skills",
+  "description": "Skills that help coding agents design, write and review code.",
+  "owner": {
+    "name": "James Moschou"
+  },
+  "plugins": [
+    {
+      "name": "swift",
+      "source": "./plugins/swift",
+      "description": "Conventions for designing, writing and reviewing Swift code."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+# Naming
+
+A name is the first, and often the only, documentation a reader sees. Names here are expected to be exact: a name that is approximately right will mislead someone who trusts it.
+
+## Name exactly what it is
+
+A name must describe precisely what the thing holds or does, including its cardinality. If a generic type is reused for something its name doesn't fit, rename it.
+
+```swift
+// AVOID: The property is true for any non-empty bin, not only full ones.
+var isFull: Bool { count > 0 }
+```
+
+```swift
+// PREFER
+var isOccupied: Bool { count > 0 }
+```
+
+A type that holds one choice is not a "collection", and a name containing "group" should say what is grouped. Use singular and plural names to match the contents.
+
+## Types say what; properties say how
+
+A type is named for what it *is*. A property is named for how, where, or why it is used. Don't fold usage qualifiers into type names.
+
+```swift
+// AVOID
+struct ChangedSettings: OptionSet { ... }
+var changedSettings: ChangedSettings
+```
+
+```swift
+// PREFER
+struct Settings: OptionSet { ... }
+var changedSettings: Settings
+```
+
+Keep qualifiers in a property name while they still carry meaning (`changedDebugSettings`, not `changedSettings`, if other changed settings exist).
+
+## Don't overload a term
+
+If a word already means something in the codebase, don't use it for a second concept. Pick a distinct word.
+
+```swift
+// AVOID: "level" already means nesting depth throughout the module.
+enum Emphasis {
+    case level(Int)
+}
+```
+
+```swift
+// PREFER
+enum Emphasis {
+    case tier(Int)
+}
+```
+
+## Use the term of art
+
+Use the vocabulary of the domain or specification being modeled, such as a grammar's production names or an accessibility standard's terms. Don't substitute near-synonyms, and never invent jargon. When a name matches a well-known term elsewhere in the Swift ecosystem, such as a standard library or swift-algorithms function, make sure it means the same thing or choose another name.
+
+## Follow Apple vocabulary
+
+- Spell out case names the way SwiftUI does: `small`, `medium`, `extraLarge`, not `sm`, `md`, `xl`.
+- Follow the Swift API Design Guidelines: use the `form` prefix for in-place mutating methods, and labels with standard-library precedent, such as `offsetBy:` rather than `by:` when the integer could be misread as a factor.
+- Shape signatures like their Apple analogues, for example `value(at:relativeTo:)` in the style of `UnitCurve`.
+- Use standard words: a `Predicate` with `evaluate(in:)`, not a `Condition` with `isSatisfied`.
+- Don't abbreviate package, target, or directory names (`Documentation`, not `Docs`).
+- A macro may share its protocol's name, as `@Observable` and `Observable` do.
+
+```swift
+// AVOID
+mutating func scale(_ steps: Int)
+```
+
+```swift
+// PREFER
+mutating func formOffset(by steps: Int)
+func offset(by steps: Int) -> Self
+```
+
+## Prefixes and suffixes
+
+- Don't prefix type names with the module name or with context that is already implicit. In a module named `Charts`, write `Axis`, not `ChartsAxis`.
+- Don't stack qualifier prefixes such as `SystemDefault…`.
+- Top-level types need fully qualifying names. A type nested in a namespace can drop the prefix that the namespace supplies.
+- Related types share a common prefix.
+- Concrete conformers share the protocol's name as a suffix: `ProminentButtonStyle` and `PlainButtonStyle` both conform to `ButtonStyle`.
+
+## Don't name things after one consumer or inspiration
+
+Name a general concept for what it does, not for the one backend or consumer that uses it today, and not for the product or library that inspired it. Avoid vague words such as "arbitrary": prefer `custom`, or a name that describes the content, such as `attribute(name:value:)`.
+
+Don't use implementation vocabulary in protocol APIs or documentation. For example, don't say "case" when conformers need not be enums.
+
+## Name SPI groups after what they expose
+
+Name an `@_spi` group after what it exposes, not who will use it, in the way swift-syntax names `@_spi(RawSyntax)`.
+
+```swift
+// AVOID
+@_spi(PluginAuthors)
+```
+
+```swift
+// PREFER
+@_spi(RawStorage)
+```
+
+## Rename completely
+
+When the concept behind a name changes, rename it. When you rename, change every occurrence: identifiers, doc comments, code comments, tests, test targets, source files, and directories. Keep names consistent across parallel types and parallel directories.
+
+## Concise, and US English
+
+Prefer concise identifiers to long descriptive phrases. Use US English spelling everywhere, for example `color` and `canceled`.

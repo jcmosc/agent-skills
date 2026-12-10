@@ -1,0 +1,74 @@
+# Doc Comments and Code Comments
+
+A doc comment is written for the code that will use the symbol. It says what a caller needs to know and can't infer from the name and type. Everything else — how it works, why it was built this way, what it replaced — doesn't belong in a doc comment.
+
+These rules also apply to code comments.
+
+## What to document
+
+- Document every public symbol, and every internal symbol that is used outside its own area of the codebase.
+- Describe the symbol's behavior and any invariants or constraints a caller must respect.
+- For a family of related APIs, explain when to use each one rather than the others.
+- Keep coverage consistent within a type: if one case or member is documented, document its siblings to the same standard. When you document new API, bring the existing sibling API up to the same standard.
+- When you deliberately defer something, leave a `TODO` in the code that says what is missing.
+- When a hard-coded value was derived from a formula or ratio, document the derivation so it can be changed consistently.
+
+## What never goes in a doc comment
+
+```swift
+// AVOID
+/// A protocol for gauge styles. Unlike `ChartStyle`, gauge styles are
+/// resolved lazily, which efficiently avoids redundant work. Each style is
+/// either a fixed style or a style that follows the environment, which
+/// resolves to its default when the environment has none. Conforming
+/// types must implement `makeBody(configuration:)`. Logs a warning if
+/// the configuration is empty.
+///
+/// - SeeAlso: `ChartStyle`
+public protocol GaugeStyle { ... }
+```
+
+```swift
+// PREFER
+/// A type that applies a custom appearance to all gauges within a view
+/// hierarchy.
+public protocol GaugeStyle { ... }
+```
+
+The rejected version breaks most of these rules:
+
+- **Restating the name, or what the type system already says.** "A protocol for gauge styles". "Either a fixed style or a style that follows the environment" is already visible in the type.
+- **Restating language guarantees.** "Conforming types must implement…" is true of every protocol requirement.
+- **Marketing.** "Efficiently" doesn't help anyone use the API.
+- **Comparisons and padding.** "Unlike `ChartStyle`…" and `- SeeAlso` entries that add nothing.
+- **Implementation and encoding details.** How the value is evaluated, how inputs are escaped, and which logs are emitted.
+- **Repeating a general mechanism.** Explain a mechanism once, where it is defined, not in every symbol that uses it.
+- **Rationale, narration, and history.** Why an approach was chosen, how the change was made, or what the task asked for.
+- **Other projects.** Don't name other projects or their symbols, even when the code was ported from one.
+
+When a comment is redundant, delete it rather than rewording it.
+
+## Prefer self-documenting code
+
+If code is hard to follow, improve its naming or structure instead of adding a comment that repeats what the code already shows. Comment inside a function only where the code would otherwise surprise a new reader, and keep such comments to a single line where possible. Don't add doc comments to self-explanatory declarations, such as plainly named enum cases.
+
+## Use Swift markup
+
+Use `- Parameters:` and `- Returns:` for functions, but only include a field when it adds information beyond the summary.
+
+```swift
+/// Returns the value at a position along the curve.
+///
+/// - Parameters:
+///   - progress: A position along the curve, where 0 is the start and 1
+///     is the end. Values outside that range are extrapolated.
+///   - total: The value the curve reaches at a progress of 1.
+func value(at progress: Double, relativeTo total: Double) -> Double
+```
+
+When documenting a type that resembles one in SwiftUI, adopt the vocabulary Apple uses for the analogous type.
+
+## Style
+
+- Write precise technical prose, as one engineer writing for another. Avoid both colloquialisms and terse, mechanical phrasing.
+- Wrap comments to the line length by hand, because the formatter won't.
