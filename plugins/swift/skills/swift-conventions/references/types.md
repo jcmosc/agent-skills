@@ -121,6 +121,28 @@ Model "no value" with `Optional`. Don't add sentinel cases such as `unspecified`
 
 Nest a type under the type that defines its meaning (`Map.Layer.Name`, not a top-level `MapLayerName`). Nest family-specific companion types, such as a resolved form, inside each owning type rather than sharing one top-level type across families.
 
+This includes private helpers: a type that only serves one other type belongs inside it, even when both are private to the same file. Nesting shows that the helper has no meaning of its own. Drop the words that the outer type already supplies, and prefer an established name for the helper's role, such as `Element` for what a collection holds.
+
+```swift
+// AVOID: `RouteStop` only exists for `RouteStops`, and repeats its name.
+private struct RouteStop { ... }
+
+private struct RouteStops {
+    var elements: [RouteStop]
+}
+```
+
+```swift
+// PREFER
+private struct RouteStops {
+    struct Element { ... }
+
+    var elements: [Element]
+}
+```
+
+Keep a type at the top level if several types use it in their own right, or if nesting would make it generic over parameters it doesn't need.
+
 For alternative internal representations of a public type, use a private or internal enum named `Storage`.
 
 ```swift
