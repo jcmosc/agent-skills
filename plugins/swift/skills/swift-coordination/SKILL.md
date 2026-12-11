@@ -18,7 +18,7 @@ If a stage touches a package that other packages depend on, or needs a change in
 
 ## Plan the stages
 
-Describe the end state, then work backward to the stages that reach it. A stage has one purpose, passes the checks on its own, and can be reviewed in one sitting.
+Describe the end state, then work backward to the stages that reach it. A stage has one purpose, passes the checks on its own, and can be reviewed in one sitting. It produces exactly one pull request in each repository it changes. If a repository needs two, the work is two stages.
 
 To decide whether two pieces of work share a stage, ask whether either would end up worse if designed without the other. If so, keep them together, even across repositories. If not, separate them. When work that belongs together is too big to review, find a smaller part of the design that can land first.
 
@@ -46,13 +46,37 @@ Record a stage's decisions, reasons and open questions in its context directory,
 
 Pass on principles, not just results. "`Request` stores its headers in an array" ties a later stage's hands. "Preserve the order and duplicates of whatever the caller provides" lets it choose well.
 
+### Give every repository's change its own workspace and agent
+
+Each repository that a stage changes gets its own workspace, with its own agent running in it. This includes a small upstream fix, a pin update, and a change split off along the way. Never create a workspace without an agent, and never edit one workspace from another. The user reviews each change by opening its workspace and talking to the agent that made it, so a workspace with nobody in it can't be reviewed.
+
+If your environment supports nested workspaces, nest them to match the work, so that the user can find each change under the stage it belongs to:
+
+```
+coordinator
+├── request-building            stage in one repository
+└── response-decoding           stage across repositories
+    ├── NetworkCore
+    └── NetworkClient
+```
+
+A change split off along the way is a stage of its own, so nest it under the coordinator, not under the stage that uncovered it.
+
+Hold each conversation where the work is:
+
+- **In a repository's workspace:** everything about the change to that repository, including its design questions, progress, review and sign-off.
+- **In the stage's workspace, when the stage spans repositories:** only what concerns them together, such as a design that crosses packages and the order of landing. This agent coordinates the others and doesn't make their changes. A stage in one repository needs only that repository's workspace.
+- **In the coordinating workspace:** only the overall plan and changes to it.
+
+Don't relay questions, feedback or approvals from one workspace's conversation to another. The user can open each one, and relaying loses the code and context they need to decide. If a stage shows that the plan should change, discuss that change in the coordinating workspace, and leave design questions where they arose.
+
 ## Run a stage
 
 ### Start
 
 Wait until every stage this one depends on has merged. Run stages in parallel only if they're independent: stages that shape the same API or rewrite the same code aren't.
 
-Create the workspace, branches and agent now, not while the stage is queued. One workspace coordinates every repository in the stage. Branch from the latest `main` in each, with the same branch name.
+Create the stage's workspaces now, not while it's queued, and start an agent in each. Branch from the latest `main` in every repository, with the same branch name.
 
 ### Plan
 
@@ -71,11 +95,13 @@ When the work contradicts a decision, change the decision and record why. Nothin
 
 ### Review
 
-Stop before pushing anything. Once every repository is ready, show the user the whole stage: diffs, test results, decisions, and a draft title and description for each pull request. Fold each fix they ask for into the commit it belongs to.
+Stop before pushing anything. In each repository's workspace, its agent shows the user the diff, test results, decisions, and a draft title and description for the pull request. The same agent folds each fix they ask for into the commit it belongs to, and records the user's sign-off in the stage's context directory so that the others know when the stage is ready to land.
 
 ### Land
 
-Push and open the pull requests only after the user signs off on the whole stage. The stage has merged when all of them have.
+Push and open the pull requests only after the user has signed off on the change in every repository. The stage has merged when all of them have.
+
+Tell the user that a branch or pull request is ready to merge only when they could merge it right now. While any upstream change in the stage is still unmerged, a downstream one isn't ready, even if it's finished, signed off and passing CI. Say what it's waiting for instead.
 
 Then, before starting another stage, record the principles that later stages need, move lasting knowledge into the project's documentation, and check whether the plan still fits.
 
@@ -94,7 +120,7 @@ Write every branch name, commit and pull request as a single, self-contained cha
 Fix it properly. Don't work around it, and don't leave it alone to keep the scope still. The only question is where the fix goes:
 
 - **In this stage**, if the result would be worse without it, or if it's a small improvement to code you're already changing. Use a separate commit where you can. If the fix belongs in another package, [add that package to the stage](references/multiple-packages.md#add-a-package-partway-through).
-- **In a separate change**, if it's unrelated or would make the stage too big to review. Give it its own branch from `main` and run it like any other stage. Start it now if it's small. Otherwise add it to the plan, because a note on its own gets forgotten.
+- **In a separate change**, if it's unrelated or would make the stage too big to review. Give it its own workspace, agent and branch from `main`, and run it like any other stage. Always add it to the plan as a stage and renumber, even if it's small and you start it straight away, so that the plan accounts for every workspace and nothing gets forgotten. If it's large enough to need a plan of its own, ask the user what to do with it instead.
 
 Pause the current stage only if it needs the separate change to merge first. Ask the user before fixing something that changes behavior others rely on, or that costs far more than it's worth.
 

@@ -1,6 +1,6 @@
 # Working Across Packages
 
-Use this when a stage changes a package that others depend on, or needs a change in one of its dependencies. Develop the packages side by side against local checkouts, review them together, then land them in dependency order. Landing one side before trying the other leads to repeated rounds of changes.
+Use this when a stage changes a package that others depend on, or needs a change in one of its dependencies. Give each package its own workspace and agent, develop them side by side against each other's local checkouts, then land them in dependency order. Landing one side before trying the other leads to repeated rounds of changes.
 
 An upstream change that is useful and can be judged by itself is still better as an earlier stage.
 
@@ -30,11 +30,11 @@ If adapting a package is too big for this stage, add a later stage that updates 
 
 ## Develop against local checkouts
 
-Point each downstream package that you build at the stage's checkout of the upstream package:
+Point each downstream package that you build at the checkout in the upstream package's workspace:
 
 ```sh
 # In the downstream package
-swift package edit NetworkCore --path <path to the stage's checkout of NetworkCore>
+swift package edit NetworkCore --path <path to NetworkCore in its own workspace>
 ```
 
 This overrides the dependency throughout the package graph without changing `Package.swift`. It also has two side effects that you mustn't commit:
@@ -42,17 +42,19 @@ This overrides the dependency throughout the package graph without changing `Pac
 - The dependency's pin disappears from `Package.resolved`. If it was the only pin, the file is deleted.
 - A `Packages/` directory appears, with a link to the local checkout.
 
+Build against that checkout, but don't edit it from here. If the upstream package needs a change, its own agent makes it, so that the user can review it there.
+
 Before preparing commits, run `swift package unedit NetworkCore` and check that `Package.resolved` is back to normal.
 
 Xcode doesn't use this override. Add the local package to the Xcode workspace instead. If you have to use `.package(path:)` in `Package.swift`, don't commit it.
 
 ## Land in dependency order
 
-Wait until every repository is ready and the user has signed off on the whole stage. Then:
+Wait until the user has signed off on the change in every repository. Then:
 
 1. Push all the branches and open all the pull requests. In each downstream branch, temporarily point the dependency at the upstream branch so that CI can build it. Keep that pull request a draft.
 2. Merge the package furthest upstream.
-3. In the packages that depend on it, replace the temporary branch with the merged commit or new release, and update `Package.resolved`. Run the full checks, then mark their pull requests as ready.
+3. In the packages that depend on it, replace the temporary branch with the merged commit or new release, and update `Package.resolved`. Run the full checks. Once nothing upstream of a package is still unmerged, take its pull request out of draft and tell the user that it's ready to merge.
 4. Repeat downstream. Never merge a dependency on a temporary branch.
 
 ## Add a package partway through
@@ -60,8 +62,8 @@ Wait until every repository is ready and the user has signed off on the whole st
 A stage often turns out to need another package: the right fix is upstream, or only real downstream use can show whether an API works.
 
 1. **Reconsider the stage.** Update its repositories, decisions and, if necessary, its purpose. Tell the user what you're adding and why. If the stage is now too big to review in one sitting, split it.
-2. **Branch from the new package's latest `main`**, using the stage's branch name. If the name doesn't suit the new repository, choose one that suits them all and rename the branches you haven't pushed.
+2. **Create a workspace for the package and start an agent in it.** Branch from the package's latest `main`, using the stage's branch name. If the name doesn't suit the new repository, choose one that suits them all and rename the branches you haven't pushed.
 3. **Build before changing anything.** Connect the packages locally and run the tests. Upstream `main` may be well ahead of the downstream pin, so fix any breakage from that gap first. Otherwise you'll mistake it for an effect of this stage.
 4. **Put the code where it belongs.** Move code that was in the wrong package only because the right one wasn't in the stage. Remove workarounds, and revisit decisions made without the new package in view.
 
-If pull requests are already open, return them to draft until the user has reviewed the whole stage again. If part of the stage has merged, make any correction to it on a new branch.
+If pull requests are already open, return them to draft until the user has signed off on the new package's change and on anything it altered in the others. If the stage's pull request in a repository has already merged, don't open a second one there. Make the correction a new stage, and [change the plan](../SKILL.md#when-the-plan-no-longer-fits) to put it before the work that needs it.
