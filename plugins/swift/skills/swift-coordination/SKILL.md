@@ -4,7 +4,7 @@ description: "How to carry a Swift change from planning to merge, as one pull re
 ---
 # Swift Coordination
 
-Deliver a large change as small stages, landed in dependency order. Plan, execute, review and land each stage before settling the ones that depend on it.
+Deliver a large change as small stages, landed in dependency order. Plan, execute, review, check and land each stage before settling the ones that depend on it.
 
 Three ideas drive everything below:
 
@@ -64,7 +64,7 @@ A change split off along the way is a stage of its own, so nest it under the coo
 
 Hold each conversation where the work is:
 
-- **In a repository's workspace:** everything about the change to that repository, including its design questions, progress, review and sign-off.
+- **In a repository's workspace:** everything about the change to that repository, including its design questions, progress, review, sign-off and check results.
 - **In the stage's workspace, when the stage spans repositories:** only what concerns them together, such as a design that crosses packages and the order of landing. This agent coordinates the others and doesn't make their changes. A stage in one repository needs only that repository's workspace.
 - **In the coordinating workspace:** only the overall plan and changes to it.
 
@@ -86,20 +86,34 @@ Then make the stage's decisions and record them. Bring public API design, and an
 
 ### Execute
 
-1. Write the smallest tests that show the problem, and check that they fail for the right reason. If the change can't be tested, say how you'll verify it.
+Get the code in front of the user quickly. Builds, tests and linters are slow, and running them on a design that the user then changes is wasted work, so leave them until the code is approved. Before then, run something only to answer a question that shapes the design, such as reproducing a bug.
+
+1. Write the smallest tests that show the problem. If the change can't be tested, say how you'll verify it.
 2. Make the simplest change that solves the problem properly and leaves the surrounding design consistent. A smaller diff that adds a special case isn't simpler.
-3. Rebase whenever `main` moves. Keep the intent of both sides in a conflict, rerun the tests, and check that the problem still exists and your solution still fits.
+3. Rebase whenever `main` moves. Keep the intent of both sides in a conflict, and confirm that the problem still exists and your solution still fits. If you've already run the checks, run them again.
 4. Before review, reread the code you touched. Fix anything the change made inconsistent or redundant.
 
 When the work contradicts a decision, change the decision and record why. Nothing is final until it merges, and a later stage can still revise it after that.
 
 ### Review
 
-Stop before pushing anything. In each repository's workspace, its agent shows the user the diff, test results, decisions, and a draft title and description for the pull request. The same agent folds each fix they ask for into the commit it belongs to, and records the user's sign-off in the stage's context directory so that the others know when the stage is ready to land.
+Stop as soon as the code is written, before running the checks or pushing anything. In each repository's workspace, its agent shows the user the diff, decisions, and a draft title and description for the pull request, and says plainly that the code hasn't been checked yet. The same agent folds each fix they ask for into the commit it belongs to, and shows the result without running the checks in between.
+
+When the user approves the code, record their sign-off in the stage's context directory.
+
+### Check
+
+Run the checks after sign-off and before creating the pull request, so that CI confirms the result instead of discovering problems:
+
+1. Confirm that the new tests fail without the change, for the right reason, and pass with it.
+2. Run the repository's full checks, including everything CI runs. Read the CI configuration and run the same commands locally. Tell the user about any that can't run locally, such as a job for another platform.
+3. Fold fixes into the commits they belong to, and rerun the checks they affect.
+
+If a fix changes the design or behavior that the user approved, show them that change and get their sign-off again. Fix a typo, formatting or a compile error without asking. Once the checks pass, record that beside the sign-off, so that the stage's other agents know when it's ready to land.
 
 ### Land
 
-Push and open the pull requests only after the user has signed off on the change in every repository. The stage has merged when all of them have.
+Push and open the pull requests only after the change in every repository has been signed off and has passed its checks. This doesn't need a second approval. The stage has merged when all of them have.
 
 Tell the user that a branch or pull request is ready to merge only when they could merge it right now. While any upstream change in the stage is still unmerged, a downstream one isn't ready, even if it's finished, signed off and passing CI. Say what it's waiting for instead.
 
@@ -134,4 +148,4 @@ Tell the user what changed and why. If an active stage has a new purpose or now 
 
 ### When you pause a stage
 
-Commit the work in progress locally. In the stage's context directory, record where you stopped, what you're waiting for and what comes next. On resuming, rebase, rerun the tests, and check that the stage's purpose and decisions still make sense.
+Commit the work in progress locally. In the stage's context directory, record where you stopped, what you're waiting for and what comes next. On resuming, rebase, rerun any checks you had already run, and confirm that the stage's purpose and decisions still make sense.
