@@ -43,6 +43,8 @@ The rejected version breaks most of these rules:
 - **Comparisons and padding.** "Unlike `ChartStyle`…" and `- SeeAlso` entries that add nothing.
 - **Implementation and encoding details.** How the value is evaluated, how inputs are escaped, and which logs are emitted.
 - **Repeating a general mechanism.** Explain a mechanism once, where it is defined, not in every symbol that uses it.
+  A type whose appearance comes from a style doesn't say so, or name the style that applies by default: that's true of
+  every styled type, and it changes nothing about how a caller uses this one.
 - **Rationale, narration, and history.** Why an approach was chosen, how the change was made, or what the task asked for.
 - **Other projects.** Don't name other projects or their symbols, even when the code was ported from one.
 
