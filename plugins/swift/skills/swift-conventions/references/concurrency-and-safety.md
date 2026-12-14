@@ -75,6 +75,26 @@ if configuration.isEmpty {
 
 Keep preconditions that guard invariants, and update tests to assert the intended behavior rather than removing the precondition.
 
+## Trace an operation once it's complete
+
+Call a trace, log or observer hook that describes an operation after the operation has made everything it describes, just before returning its result. A hook may inspect what was made, so one placed between the steps sees an incomplete state. The limit is a hook that reports the state before a change, such as a "will change" notification: that one goes before the change.
+
+```swift
+// AVOID: The trace runs before the node's children exist.
+let (node, recorder) = makeNode(from: value)
+recorder?.trace(node)
+let children = makeChildren(of: node)
+return children
+```
+
+```swift
+// PREFER
+let (node, recorder) = makeNode(from: value)
+let children = makeChildren(of: node)
+recorder?.trace(node)
+return children
+```
+
 ## Be correct for all inputs
 
 - Implement the real comparison, not an approximation that only works for the inputs that exist today.
