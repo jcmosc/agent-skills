@@ -18,11 +18,31 @@ extension Palette {
 }
 ```
 
-## Use one deliberate SPI group
+## Design each SPI group as a domain
 
-Expose APIs meant for extension authors through a single, deliberately named `@_spi` group rather than making them `public`. Remove catch-all groups such as `@_spi(Internal)`, and remove groups that a new one makes obsolete.
+An `@_spi` group is an interface for one kind of client, such as code that builds its own domain on the module. Design it as you would any other bounded context: a small, coherent set of concepts in that client's terms, with its own types, invariants and documentation, which the module can keep stable while its internals change. A group is not a way to reach internals that a client happens to need. Marking an internal property `@_spi` exposes the implementation and ties every client to it.
 
-Where cross-module extension can be served by small, public, domain-agnostic primitives, prefer those to adding SPI attributes.
+When a client needs something the group lacks, find the concept it's missing and add that, in the group's terms. If the client only needs to read or replace an implementation detail, rethink the design on one side or the other instead of exposing the detail.
+
+Remove catch-all groups such as `@_spi(Internal)`, which are collections of internals by construction, and groups that a new one makes obsolete. Where small, public, domain-agnostic primitives serve the client, prefer those to SPI.
+
+```swift
+// AVOID: The group exposes the module's layout state so that a client can get around access control.
+extension RenderInputs {
+    @_spi(Extensions) public var clipRect: Attribute<Rect> { get set }
+    @_spi(Extensions) public var transform: Attribute<Transform> { get set }
+}
+```
+
+```swift
+// PREFER: The group offers concepts of its own, in its clients' terms, and the layout state stays internal.
+@_spi(Embedding)
+public struct EmbeddedInputs {
+    public init(_ inputs: RenderInputs)
+    public var environment: Attribute<EnvironmentValues> { get set }
+    public subscript<Key: EmbeddedInput>(key: Key.Type) -> Key.Value { get set }
+}
+```
 
 ## Respect dependency direction
 
