@@ -144,6 +144,38 @@ Name an `@_spi` group after what it exposes, not who will use it, in the way swi
 @_spi(RawStorage)
 ```
 
+## Name a value kept for restoring as old or saved
+
+A value captured so that it can be put back later is `old…` when the same lexical scope restores it, usually in a `defer`, and `saved…` when it's stored somewhere and restored elsewhere, such as a field set when a lock is taken and restored when it's released. Don't call it `enclosing…`, `parent…` or `outer…`. Those words describe a fixed relationship between two things, but this value is only whatever happened to be current when it was captured.
+
+```swift
+// AVOID: The context isn't a parent of anything. It's the one that was current.
+let parentContext = Context.current
+Context.current = context
+defer { Context.current = parentContext }
+```
+
+```swift
+// PREFER
+let oldContext = Context.current
+Context.current = context
+defer { Context.current = oldContext }
+```
+
+```swift
+// PREFER: Restored in another function, so it's kept as saved state.
+func lock() {
+    mutex.lock()
+    savedContext = Context.current
+    Context.current = context
+}
+
+func unlock() {
+    Context.current = savedContext
+    mutex.unlock()
+}
+```
+
 ## Rename completely
 
 When the concept behind a name changes, rename it. When you rename, change every occurrence: identifiers, doc comments, code comments, tests, test targets, source files, and directories. Keep names consistent across parallel types and parallel directories.
