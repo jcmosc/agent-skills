@@ -55,13 +55,30 @@ extension EnvironmentValues {
 }
 
 struct DefaultTintProvider {
-    func resolve(in environment: EnvironmentValues) -> Color {
+    func tint(in environment: EnvironmentValues) -> Color {
         environment.tint ?? environment.palette.accent
     }
 }
 ```
 
 Reserve the `Default` prefix for providers like this one, which supply a value when an explicit environment value is `nil`.
+
+Use the adaptable type for both the environment value and its default provider, not its resolved form, so that either can be a value that itself depends on the environment, such as another token. Only the code that needs a concrete value resolves it. Return the resolved form only where resolving is the method's purpose, such as `resolve(in:)`.
+
+```swift
+// AVOID: The provider has to resolve the fallback itself, and the result
+// can't be used where a `Color` is expected.
+protocol DefaultTintProvider {
+    func tint(in environment: EnvironmentValues) -> Color.Resolved
+}
+```
+
+```swift
+// PREFER: The fallback is an ordinary `Color`, resolved where it's used.
+protocol DefaultTintProvider {
+    func tint(in environment: EnvironmentValues) -> Color
+}
+```
 
 ## Follow SwiftUI's shapes for environment types
 
