@@ -96,6 +96,7 @@ func offset(by steps: Int) -> Self
 
 - Don't prefix type names with the module name or with context that is already implicit. In a module named `Charts`, write `Axis`, not `ChartsAxis`.
 - Don't stack qualifier prefixes such as `SystemDefault…`.
+- Add a qualifier only to tell a type apart from a sibling. If the only wrapper for a footer holds text, call it `Footer<Text>`, not `TextFooter<Text>`: the generic parameter already says what it holds. A qualifier that names something every instance of the concept has tells nothing apart either: a type that places a form field is not a `FieldWithLabel` when every field has a label.
 - Top-level types need fully qualifying names. A type nested in a namespace can drop the prefix that the namespace supplies.
 - Related types share a common prefix.
 - Concrete conformers share the protocol's name as a suffix: `ProminentButtonStyle` and `PlainButtonStyle` both conform to `ButtonStyle`.
