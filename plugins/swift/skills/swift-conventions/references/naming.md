@@ -52,7 +52,7 @@ Keep qualifiers in a property name while they still carry meaning (`changedDebug
 
 ## Don't overload a term
 
-If a word already means something in the codebase, don't use it for a second concept. Pick a distinct word.
+If a word already means something in the codebase, don't use it for a second concept. Pick a distinct word. The same goes for prefixes and suffixes that mark a type's role. If `Styled…` names the types that a style's `makeBody(configuration:)` returns, don't also use it for the type that the style is applied to.
 
 ```swift
 // AVOID: "level" already means nesting depth throughout the module.
