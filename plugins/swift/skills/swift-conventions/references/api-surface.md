@@ -120,27 +120,33 @@ extension Shape {
 }
 ```
 
-When refined protocols need the same modifier to return the refined type, share the implementation through an internal primitive and declare a thin public method on each refinement. Don't copy the body into each refinement.
+Where refined protocols matter to call sites, a modifier method returns the protocol that it's declared on, so that a modified value can still be used where the refined type is required. Call sites never pass a modifier to the general `modifier(_:)` method to keep the refined type. If no convenience method returns the type that a call site needs, add one. Only convenience methods call `modifier(_:)`.
+
+The general `environment(_:_:)` method isn't a substitute for a convenience method either. Where an environment value has a method that sets it, call that method, and if its result loses the refined type, declare it on the refined protocol too. The named method says what is being set and keeps the key path out of call sites. Call `environment(_:_:)` directly only for a value that has no method of its own.
+
+Write these methods by hand, as call sites need them. Don't generate or copy every modifier onto every refined protocol, because most of the copies would never be used. Add a method that nothing uses yet only if leaving it out would be a noticeable gap, either across sibling protocols or in a group of related methods on one protocol, so that clients in other packages don't need an upstream change for each method they reach for.
 
 ```swift
-// PREFER: The primitive returns the concrete wrapper internally. Each
-// public entry point returns the opaque type for its own protocol.
-// `PaddedContent` conditionally conforms to `TextContent` when its base does.
-extension Content {
-    func _padded(by amount: Double) -> PaddedContent<Self> {
-        PaddedContent(base: self, amount: amount)
-    }
+// AVOID: The call site has to know which modifier type to use.
+title.modifier(PaddingModifier(amount: 8))
+```
 
+```swift
+// PREFER: `ModifiedContent` conforms to `TextContent` when its content
+// does, so each method can return its own protocol.
+extension Content {
     public func padded(by amount: Double) -> some Content {
-        _padded(by: amount)
+        modifier(PaddingModifier(amount: amount))
     }
 }
 
 extension TextContent {
     public func padded(by amount: Double) -> some TextContent {
-        _padded(by: amount)
+        modifier(PaddingModifier(amount: amount))
     }
 }
+
+title.padded(by: 8)
 ```
 
 Prefer typed results over strings: a method that returns `some Variant` can be checked by the compiler, and one that returns `String` can't.
