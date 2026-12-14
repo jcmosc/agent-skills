@@ -34,6 +34,20 @@ struct Settings: OptionSet { ... }
 var changedSettings: Settings
 ```
 
+The same goes for the role that a value plays in an algorithm, such as `Candidate`, `Input` or `Match`. Name the type for the thing itself, and leave the role to the variable or parameter. Use the role as the type's name only if the type models the role, such as a search match that stores its range and score.
+
+```swift
+// AVOID: The name says which step of a lookup uses the value, not that it's an address.
+struct Candidate { var street: String; var city: String }
+func candidates(for text: String) -> [Candidate]
+```
+
+```swift
+// PREFER
+struct Address { var street: String; var city: String }
+let candidates = Address.parse(text)
+```
+
 Keep qualifiers in a property name while they still carry meaning (`changedDebugSettings`, not `changedSettings`, if other changed settings exist).
 
 ## Don't overload a term
