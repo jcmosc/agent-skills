@@ -58,6 +58,7 @@ extension ImageCache: @unchecked Sendable {}
 - Put the primary requirement first and derived members after it, in the same order in every conformer.
 - Keep related methods and overloads adjacent.
 - Keep property and parameter order consistent across related declarations.
+- Order the parts of a file the same way in every file of the same kind, so that a reader knows where to look. Before writing a new file, check how the files beside it order their declarations. For example, if the files that declare a modifier put the extension method before the type that it applies, do so in all of them. Follow the order that most of the existing files use, and don't reorder files that the change doesn't otherwise touch.
 - Group conceptually related conditions together within an expression.
 
 ## Inline trivial helpers
