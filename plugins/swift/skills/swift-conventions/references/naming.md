@@ -70,7 +70,7 @@ enum Emphasis {
 
 ## Use the term of art
 
-Use the vocabulary of the domain or specification being modeled, such as a grammar's production names or an accessibility standard's terms. Don't substitute near-synonyms, and never invent jargon. When a name matches a well-known term elsewhere in the Swift ecosystem, such as a standard library or swift-algorithms function, make sure it means the same thing or choose another name.
+Use the vocabulary of the domain or specification being modeled, such as a grammar's production names or an accessibility standard's terms. Take it from the terms that the domain's users and documentation use, not from the internals of one implementation, whose names often describe a step in its process. Don't substitute near-synonyms, and never invent jargon. When a name matches a well-known term elsewhere in the Swift ecosystem, such as a standard library or swift-algorithms function, make sure it means the same thing or choose another name.
 
 ## Follow Apple vocabulary
 
