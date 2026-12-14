@@ -99,6 +99,7 @@ func offset(by steps: Int) -> Self
 - Add a qualifier only to tell a type apart from a sibling. If the only wrapper for a footer holds text, call it `Footer<Text>`, not `TextFooter<Text>`: the generic parameter already says what it holds. A qualifier that names something every instance of the concept has tells nothing apart either: a type that places a form field is not a `FieldWithLabel` when every field has a label.
 - Top-level types need fully qualifying names. A type nested in a namespace can drop the prefix that the namespace supplies.
 - Related types share a common prefix.
+- Put a qualifier before the whole name it qualifies, as an English adjective goes before its noun, even when that name has several words: a list in brackets is `BracketedListSyntax`, not `ListBracketedSyntax`. Read in order, the name then says what kind of thing it is, and the base name stays intact as its suffix.
 - Concrete conformers share the protocol's name as a suffix: `ProminentButtonStyle` and `PlainButtonStyle` both conform to `ButtonStyle`.
 
 ## Don't name things after one consumer or inspiration
