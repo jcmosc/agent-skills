@@ -61,6 +61,52 @@ struct ExportedSymbol {
 
 A specialized type should compose the general type it specializes. A specialized preview wraps a preview, not an unrelated container that changes its meaning.
 
+Likewise, calling something a container implies that its content is passed in, so a container doesn't supply any of that content itself. A child that is a concept in its own right is a separate type, passed in with the rest of the content.
+
+```swift
+// AVOID: The container supplies some of its own content.
+struct AvatarStack<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        ZStack(alignment: .bottomTrailing) {
+            content
+            Circle().fill(.green).frame(width: 8)
+        }
+    }
+}
+
+AvatarStack {
+    ProfileImage()
+}
+```
+
+```swift
+// PREFER: All of the content is passed in.
+struct AvatarStack<Content: View>: View {
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        ZStack(alignment: .bottomTrailing) {
+            content
+        }
+    }
+}
+
+struct StatusBadge: View {
+    var body: some View {
+        Circle().fill(.green).frame(width: 8)
+    }
+}
+
+AvatarStack {
+    ProfileImage()
+    StatusBadge()
+}
+```
+
+A type that models a whole made of specific parts, such as a search field with its icon and clear button, isn't a container, and composes those parts itself.
+
 ## Keep core values independent of output formats
 
 Core value types are plain data that describe a value. Conversions to a particular output format live in the layer that produces that output, so the core doesn't change when a new output is added.
