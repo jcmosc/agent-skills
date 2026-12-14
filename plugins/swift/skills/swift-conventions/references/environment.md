@@ -6,6 +6,8 @@ In code that follows the SwiftUI model, values that depend on context flow throu
 
 If a value is conceptually environmental, such as a theme value, a scale, a metric, or a size class, read it from the environment. Don't hard-code it, and don't pass it through function parameters by hand.
 
+This includes the names of entries that a theme can rename or redefine. To find the entry that has a given value, search the environment's entries by value instead of assuming its default name.
+
 ```swift
 // AVOID: The radius is fixed here and silently diverges from the theme.
 func cornerRadius(for size: ControlSize) -> Double {
