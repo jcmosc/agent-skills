@@ -70,6 +70,24 @@ func value(at progress: Double, relativeTo total: Double) -> Double
 
 When documenting a type that resembles one in SwiftUI, adopt the vocabulary Apple uses for the analogous type.
 
+## Summarize a DocC page by what it is
+
+Write the summary line of an article to match the kind of page. Describe what a reference page, such as an index or a module's landing page, contains. Use the imperative only for a page that teaches a task, where the reader does what the line says. An instruction at the top of a reference page reads as though the reader has something to do.
+
+```markdown
+<!-- AVOID: The page lists the events, so there is nothing to carry out. -->
+# Event types
+
+Find the events that each subsystem sends.
+```
+
+```markdown
+<!-- PREFER: Says what the page contains. -->
+# Event types
+
+The events that each subsystem sends.
+```
+
 ## Style
 
 - Write precise technical prose, as one engineer writing for another. Avoid both colloquialisms and terse, mechanical phrasing.
