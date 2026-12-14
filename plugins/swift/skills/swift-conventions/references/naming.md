@@ -108,6 +108,26 @@ func offset(by steps: Int) -> Self
 
 Name a general concept for what it does, not for the one backend or consumer that uses it today, and not for the product or library that inspired it. Avoid vague words such as "arbitrary": prefer `custom`, or a name that describes the content, such as `attribute(name:value:)`.
 
+This includes the languages and formats that a generic layer serves. In a layer that knows nothing about them, such as a pretty-printer or a text renderer, name a concept for its effect in that layer, not with one client language's term, and not with the terms of a well-known model such as the DOM's block and inline. The borrowed term carries that language's meaning, which can differ from what the layer does with the value, and it reads as wrong to clients written in other languages.
+
+```swift
+// AVOID: A renderer for any markup, using HTML's element names for how text flows.
+enum Flow {
+    case div
+    case span
+}
+```
+
+```swift
+// PREFER: Named for what the renderer does with the text.
+enum Flow {
+    /// Shares a line with the text around it.
+    case sameLine
+    /// On lines of its own.
+    case separateLine
+}
+```
+
 Don't use implementation vocabulary in protocol APIs or documentation. For example, don't say "case" when conformers need not be enums.
 
 ## Name SPI groups after what they expose
