@@ -91,4 +91,5 @@ The events that each subsystem sends.
 ## Style
 
 - Write precise technical prose, as one engineer writing for another. Avoid both colloquialisms and terse, mechanical phrasing.
+- Use only terms that the code or its domain defines. A term coined while designing or discussing a change means nothing to a reader who wasn't there. Say what it stands for with the names of the types and protocols involved: "conforms to the same protocols as `Content`", not "belongs to the same group as `Content`" when nothing defines such a group. If the concept needs a name of its own, define it in the code first.
 - Wrap comments to the line length by hand, because the formatter won't.
