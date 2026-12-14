@@ -46,6 +46,8 @@ Record a stage's decisions, reasons and open questions in its context directory,
 
 Pass on principles, not just results. "`Request` stores its headers in an array" ties a later stage's hands. "Preserve the order and duplicates of whatever the caller provides" lets it choose well.
 
+The same holds for limits on what a stage may change. "Stage 4 may change the output of retried requests only" rules out whatever else the fix reaches, though it serves the same goal. "Output changes only where it moves closer to the reference behavior, with a test for each" lets the stage take the fix wherever it leads. When a recorded limit names results, work out the principle behind it. A change that serves that principle isn't a departure: make it, and tell the user.
+
 ### Give every repository's change its own workspace and agent
 
 Each repository that a stage changes gets its own workspace, with its own agent running in it. This includes a small upstream fix, a pin update, and a change split off along the way. Never create a workspace without an agent, and never edit one workspace from another. The user reviews each change by opening its workspace and talking to the agent that made it, so a workspace with nobody in it can't be reviewed.
