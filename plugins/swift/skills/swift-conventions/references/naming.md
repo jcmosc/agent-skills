@@ -101,6 +101,8 @@ func offset(by steps: Int) -> Self
 - Related types share a common prefix.
 - Put a qualifier before the whole name it qualifies, as an English adjective goes before its noun, even when that name has several words: a list in brackets is `BracketedListSyntax`, not `ListBracketedSyntax`. Read in order, the name then says what kind of thing it is, and the base name stays intact as its suffix.
 - Concrete conformers share the protocol's name as a suffix: `ProminentButtonStyle` and `PlainButtonStyle` both conform to `ButtonStyle`.
+- A style's static accessor matches its type name: `PlainBadgeStyle` is `.plain`, and `DefaultBadgeStyle` is `.default`.
+- Name a style for what it does. `Plain…Style` produces the least-adorned output possible, which isn't necessarily its content unchanged: statements with semicolons only where they're required are plain. `Automatic…Style` delegates to another style, chosen by some condition. The style that applies when none is set, and is neither, is `Default…Style`.
 
 ## Don't name things after one consumer or inspiration
 
