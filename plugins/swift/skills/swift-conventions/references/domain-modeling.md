@@ -135,6 +135,31 @@ extension StylesheetWriter {
 
 Keep types faithful to the model they represent. Don't leak a concept from another layer into them, such as an appearance mode into a file-format type.
 
+## Model another system from its documentation
+
+When code models a system it doesn't own, such as a framework, file format or protocol, include only what that system documents for its version: its public concepts, options and defaults. Leave out what its implementation happens to support, such as legacy aliases, deprecated features kept for compatibility, or settings its source reads but never mentions. Undocumented behavior can change in any release, so a model that includes it makes promises the system never made. When the model needs a detail that the documentation doesn't state but documented behavior depends on, keep it out of the public interface.
+
+Take what a concept contains from the same documentation. If the system's reference model puts a part inside a concept, such as a parser's syntax tree putting a statement's terminating semicolon inside the statement, then a type that writes the two together is that concept, not an adapter or an exception to it.
+
+```swift
+// AVOID: Includes a legacy key that the source reads but the documentation doesn't list.
+public enum ConfigurationKey: String {
+    case timeout
+    case retries
+    case legacyTimeoutSeconds = "timeout-seconds"
+}
+```
+
+```swift
+// PREFER: Only the documented keys, each documented.
+public enum ConfigurationKey: String {
+    /// How long to wait for a response, such as `30s`.
+    case timeout
+    /// How many times to retry a failed request.
+    case retries
+}
+```
+
 ## Treat workarounds as a signal
 
 When special cases and workarounds start to accumulate around a type, ask whether the type is missing information. Adding that information to the model usually removes the special cases.
