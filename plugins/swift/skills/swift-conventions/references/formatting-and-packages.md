@@ -37,4 +37,5 @@ public struct Gauge { ... }
 
 - Set `swift-tools-version` to the minimum version that supports the features the package uses.
 - Keep dependency lists sorted alphabetically within their groups.
+- List a module's unit-test target before its other test targets, such as end-to-end tests, and keep the targets of each module together.
 - Remove comments that don't carry information.
