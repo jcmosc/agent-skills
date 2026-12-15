@@ -46,7 +46,9 @@ Record a stage's decisions, reasons and open questions in its context directory,
 
 Pass on principles, not just results. "`Request` stores its headers in an array" ties a later stage's hands. "Preserve the order and duplicates of whatever the caller provides" lets it choose well.
 
-The same holds for limits on what a stage may change. "Stage 4 may change the output of retried requests only" rules out whatever else the fix reaches, though it serves the same goal. "Output changes only where it moves closer to the reference behavior, with a test for each" lets the stage take the fix wherever it leads. When a recorded limit names results, work out the principle behind it. A change that serves that principle isn't a departure: make it, and tell the user.
+Write every rule about the code in the plan or a stage's documents, whether a principle, a decision or a limit on the stage, as the outcome the code should have, not as changes that are allowed or forbidden. Which changes are allowed then follows from the rule, including ones nobody foresaw. "No new SPI on the core's internals" forbids one change and says nothing about the next. "Each SPI group is a bounded context in its clients' terms, not a way to reach internals" describes the result, and what may and may not be added follows from it.
+
+Limits on a stage's scope are rules too. "Stage 4 may change the output of retried requests only" rules out whatever else the fix reaches, though it serves the same goal. "Output changes only where it moves closer to the reference behavior, with a test for each" lets the stage take the fix wherever it leads. When a recorded rule names changes rather than an outcome, work out the outcome behind it. A change that serves that outcome isn't a departure: make it, and tell the user.
 
 ### Give every repository's change its own workspace and agent
 
