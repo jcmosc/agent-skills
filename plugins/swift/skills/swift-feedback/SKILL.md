@@ -33,6 +33,8 @@ For example, suppose the feedback is "`SessionManager` should just be `Session`"
 - Too broad: "Use clear names." It changes no decision.
 - About right: "Name a type for the thing it models, without a generic role suffix such as `Manager` or `Helper`. If no good name is left, the type probably combines several concepts."
 
+Write a rule about code as the outcome the code should have, not as changes an agent may or may not make. Which changes are allowed should follow from the rule, including in cases it doesn't mention. "Don't add SPI for the core's internals" forbids one change and says nothing about the next. "Each SPI group is a bounded context in its clients' terms, not a way to reach internals" describes the result, and what may and may not be added follows from it.
+
 Check a draft against two cases: one in unrelated code where it would change what an agent writes, and one where following it would be a mistake. If you can't find the first, the rule is too narrow or too vague. If the second is realistic, write it into the rule as a limit.
 
 If the user didn't give a reason, infer one and tell them that you inferred it. Ask only when two plausible reasons would lead to different rules, and make the question a choice between those rules.
@@ -59,7 +61,7 @@ Match the style of the file you're editing. If it has no clear style, write the 
 ````markdown
 ## <The rule, as a short heading>
 
-<What to do and why, in a few sentences. Include any limits.>
+<The outcome the code should have and why, in a few sentences. Include any limits.>
 
 ```swift
 // AVOID: <What is wrong with it.>
