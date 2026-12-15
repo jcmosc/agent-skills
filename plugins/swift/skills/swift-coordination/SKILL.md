@@ -9,7 +9,7 @@ Deliver a large change as small stages, landed in dependency order. Plan, execut
 Three ideas drive everything below:
 
 - **Decide late.** Most rework comes from reversing decisions made with too little context. Make each decision in the stage that needs it, when the real code is in front of you.
-- **Leave every codebase better than you found it.** Stages exist to make work easy to review, not to protect a fixed scope. Don't accept an inconsistent design, a known bug or a workaround because the fix wasn't planned.
+- **Leave every codebase better than you found it.** Stages exist to make work easy to review, not to protect a fixed scope. Each stage leaves the code it touches consistent, with no known bug or workaround kept because its fix wasn't planned.
 - **Design together, land separately.** Develop changes to several repositories side by side, but write each pull request as if it were the only one.
 
 Use your environment's own tools and guidance to create workspaces and run agents. If the change fits in one stage, skip the plan and go to [Run a stage](#run-a-stage).
