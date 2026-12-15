@@ -94,7 +94,7 @@ Get the code in front of the user quickly. Builds, tests and linters are slow, a
 
 1. Write the smallest tests that show the problem. If the change can't be tested, say how you'll verify it.
 2. Make the simplest change that solves the problem properly and leaves the surrounding design consistent. A smaller diff that adds a special case isn't simpler.
-3. Rebase whenever `main` moves. Keep the intent of both sides in a conflict, and confirm that the problem still exists and your solution still fits. If you've already run the checks, run them again.
+3. Rebase whenever `main` moves. Keep the intent of both sides in a conflict, and confirm that the problem still exists and your solution still fits. If you've already run the checks, [run them again if the code changed](#check).
 4. Before review, reread the code you touched. Fix anything the change made inconsistent or redundant.
 
 When the work contradicts a decision, change the decision and record why. Nothing is final until it merges, and a later stage can still revise it after that.
@@ -112,6 +112,8 @@ Run the checks after sign-off and before creating the pull request, so that CI c
 1. Confirm that the new tests fail without the change, for the right reason, and pass with it.
 2. Run the repository's full checks, including everything CI runs. Read the CI configuration and run the same commands locally. Tell the user about any that can't run locally, such as a job for another platform.
 3. Fold fixes into the commits they belong to, and rerun the checks they affect.
+
+A result belongs to the code that was checked, not to its commit. Run the full checks again only when something that gets built or tested has changed: this repository's code, the code of a dependency, or the build configuration. The same code under another commit doesn't need them, such as after an amend, a squash merge, or a pin moved from a local checkout to the merged commit. Neither does a change to comments or documentation. To find out whether two commits hold the same code, compare them with `git diff` rather than running the checks.
 
 If a fix changes the design or behavior that the user approved, show them that change and get their sign-off again. Fix a typo, formatting or a compile error without asking. Once the checks pass, record that beside the sign-off, so that the stage's other agents know when it's ready to land.
 
@@ -152,4 +154,4 @@ Tell the user what changed and why. If an active stage has a new purpose or now 
 
 ### When you pause a stage
 
-Commit the work in progress locally. In the stage's context directory, record where you stopped, what you're waiting for and what comes next. On resuming, rebase, rerun any checks you had already run, and confirm that the stage's purpose and decisions still make sense.
+Commit the work in progress locally. In the stage's context directory, record where you stopped, what you're waiting for and what comes next. On resuming, rebase, rerun any checks you had already run [if the code changed](#check), and confirm that the stage's purpose and decisions still make sense.

@@ -54,7 +54,7 @@ Wait until the change in every repository has been signed off and has passed its
 
 1. Push all the branches and open all the pull requests. In each downstream branch, temporarily point the dependency at the upstream branch so that CI can build it. Keep that pull request a draft.
 2. Merge the package furthest upstream.
-3. In the packages that depend on it, replace the temporary branch with the merged commit or new release, and update `Package.resolved`. Run the full checks. Once nothing upstream of a package is still unmerged, take its pull request out of draft and tell the user that it's ready to merge.
+3. In the packages that depend on it, replace the temporary branch with the merged commit or new release, and update `Package.resolved`. Run the full checks only if the dependency's code differs from the local checkout that you already [checked against](../SKILL.md#check). Once nothing upstream of a package is still unmerged, take its pull request out of draft and tell the user that it's ready to merge.
 4. Repeat downstream. Never merge a dependency on a temporary branch.
 
 ## Add a package partway through
