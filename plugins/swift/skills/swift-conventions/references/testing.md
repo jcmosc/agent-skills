@@ -72,6 +72,7 @@ func insetIsSymmetric(edge: Edge) { ... }
 ## Test targets
 
 - Add new suites to the existing unit-test target for the module under test. Create a separate target only for a different kind of test, such as end-to-end tests.
+- Keep each kind of test in its own target. An end-to-end target holds only tests that check the output the code produces; a test that checks a Swift API directly, such as a resolved value or a decoded type, belongs in the unit-test target, even when it shares a suite with output tests. Split such a suite between the two targets. Kinds of test can then be run, skipped or configured separately, for example when only the end-to-end tests need a package trait.
 - Name test targets after what they test, not after the fixtures they use.
 - Name fixture types descriptively and generally (`SampleDocument`), not after the test that first needed them.
 - Don't add explanatory comments to tests unless they carry information the test itself doesn't.
