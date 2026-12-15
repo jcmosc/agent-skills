@@ -29,7 +29,7 @@ extension Gauge {
 
 ## Deduplication is a means, not a goal
 
-Share code only when it represents the same concept, not just when it looks alike. Extract shared code once it has a meaningful name, a single owner, and a reason to change that all its users share. Accept some repeated conversion, validation, or setup at a boundary when that keeps each side self-contained.
+Share code only when it represents the same concept, not just when it looks alike. Extract shared code once it has a meaningful name, a single owner, and a reason to change that all its users share. Accept some repeated conversion, validation, or setup at a boundary when that keeps each side self-contained. Don't add a module or type only to share a few lines of setup between otherwise independent targets, such as several executables that each configure the same library slightly differently.
 
 The exception is logic that encodes the same rule or invariant. Consolidate it immediately, because diverging copies of a rule are a defect.
 
