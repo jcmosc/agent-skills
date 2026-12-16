@@ -14,6 +14,12 @@ Suppose a label must shorten its text in a compact toolbar. The toolbar knows th
 
 Compare designs by how well they match the problem, and only then by how much code they change. A fix that stays within a sound model doesn't need this.
 
+## Build on the architecture that exists
+
+Once the model is clear, express each part with the mechanism the codebase already has for that role. If every control already gets its appearance through one style type, a new appearance rule belongs in that type, not in a second mechanism beside it.
+
+When something doesn't go through the established mechanism, that gap is the problem to fix. Bring the exception under the mechanism instead of designing around it, because a design that accommodates one exception makes every other case pay for it. Replace the mechanism only when the model shows that its role is wrong, not because one case doesn't use it yet.
+
 ## Draw boundaries where the domain draws them
 
 Each module, type, or function owns one concept, and its interface is expressed in that concept's terms. Signs that an abstraction has crossed a boundary:
