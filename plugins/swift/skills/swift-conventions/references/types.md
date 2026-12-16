@@ -44,6 +44,24 @@ enum FallbackFonts {
 }
 ```
 
+Store data that only some forms have in the associated values of their cases, not in a second property beside the enum. Two properties that have to agree allow combinations that mean nothing.
+
+```swift
+// AVOID: A circle can have a corner radius, and a rectangle can lack one.
+struct Outline {
+    var shape: Shape
+    var cornerRadius: Double?
+}
+```
+
+```swift
+// PREFER
+enum Outline {
+    case circle
+    case rectangle(cornerRadius: Double)
+}
+```
+
 When modeling a value defined by a specification, cover every form the specification supports, not only the one you need right now. Name cases after the specification's grammar, and prefer flat associated values to nested cases.
 
 ## Use domain value types, not primitives
