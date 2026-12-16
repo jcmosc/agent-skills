@@ -26,6 +26,7 @@ Each module, type, or function owns one concept, and its interface is expressed 
 
 - It takes a flag that selects one caller's behavior.
 - It imports types it has no conceptual reason to know about.
+- It resets or passes along a value that belongs to another concept. The type that sets a value is the one that limits how far it reaches.
 - A change made for one caller affects unrelated callers.
 
 ```swift
