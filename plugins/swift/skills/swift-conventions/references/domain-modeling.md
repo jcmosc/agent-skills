@@ -191,6 +191,10 @@ When it makes the code simpler, write logic for the general case even if only a 
 
 If two sets happen to contain the same members today, don't derive one from the other unless that relationship is inherent. Model them independently so either can change.
 
+## Put guarantees in specific types, not in building blocks
+
+A general building block can often be used in a way that breaks an invariant, such as a reader that could create a dependency cycle. Keep it general, and build a type for each use that can only be used safely. Client code uses those types, and each one guarantees the invariant for its own use. Taking capabilities away from the building block limits its sound uses too, and one unsafe use doesn't show that the whole mechanism is unsound. If no use needs a capability, or none can use it safely, remove it.
+
 ## Don't over-engineer for concerns the caller owns
 
 If coordinating something is the caller's responsibility, expose the minimal primitive it needs, such as a static starting offset, rather than building allocation or registration machinery on its behalf. Prefer simple static schemes, such as reserved ranges, when real usage is simple.
