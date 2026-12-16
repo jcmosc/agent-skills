@@ -2,6 +2,18 @@
 
 Types and modules should follow the concepts of the domain, not the accidents of the current call sites. A design organized around concepts stays coherent as requirements change. A design organized around which code happens to look alike today falls apart the first time two callers diverge.
 
+## Settle the model before the mechanism
+
+Work out the problem in the domain's own terms first: which concepts exist, what each one knows, and which one is responsible for each decision. Only then look for the types and mechanisms that express it. A design that starts from what is easy to change in the code puts a decision wherever the data happens to be, and then needs more machinery to get the data there.
+
+Suppose a label must shorten its text in a compact toolbar. The toolbar knows that it's compact, and the label knows how to shorten itself. So the toolbar states its size and the label decides what to show. Nothing has to travel from the label back to the toolbar.
+
+- Give information only the directions that the responsibilities call for. Before copying the shape of a neighboring subsystem, check that this problem has the same shape. Layout needs a negotiation because a parent can't place a child without knowing its size. A problem where only the parent knows something needs no reply.
+- Don't complicate the model only to detect its misuse. If a caller can leave out a fact that only it knows, document that it must state it, rather than adding a second flow of information to catch the omission. Where the type system can rule out the mistake, let it.
+- When the model changes, remove every type, overload and parameter that only the previous one needed.
+
+Compare designs by how well they match the problem, and only then by how much code they change. A fix that stays within a sound model doesn't need this.
+
 ## Draw boundaries where the domain draws them
 
 Each module, type, or function owns one concept, and its interface is expressed in that concept's terms. Signs that an abstraction has crossed a boundary:
