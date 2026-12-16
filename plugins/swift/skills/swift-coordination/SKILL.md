@@ -50,6 +50,8 @@ Write every rule about the code in the plan or a stage's documents, whether a pr
 
 Limits on a stage's scope are rules too. "Stage 4 may change the output of retried requests only" rules out whatever else the fix reaches, though it serves the same goal. "Output changes only where it moves closer to the reference behavior, with a test for each" lets the stage take the fix wherever it leads. When a recorded rule names changes rather than an outcome, work out the outcome behind it. A change that serves that outcome isn't a departure: make it, and tell the user.
 
+Clear every rule of your own with the user before you write it in the plan or a stage's documents. Later agents take what's written there as the user's decision, so a rule that the user never saw ends up shaping the code as if they had asked for it.
+
 ### Give every repository's change its own workspace and agent
 
 Each repository that a stage changes gets its own workspace, with its own agent running in it. This includes a small upstream fix, a pin update, and a change split off along the way. Never create a workspace without an agent, and never edit one workspace from another. The user reviews each change by opening its workspace and talking to the agent that made it, so a workspace with nobody in it can't be reviewed.
@@ -86,7 +88,7 @@ Create the stage's workspaces now, not while it's queued, and start an agent in 
 
 Read the code as it is now and check that the stage's purpose still makes sense. State the problem in each repository's own terms: what happens, what should happen, and how to see the difference.
 
-Then make the stage's decisions and record them. Bring public API design, and anything else the user would want to choose, to them as options with a recommendation. Decide the rest yourself. If there's one natural solution, say so instead of inventing alternatives.
+Then make the stage's decisions and record them. Bring public API design, and anything else the user would want to choose, to them as options with a recommendation. Decide the rest yourself, but [clear each decision with the user](#keep-context-with-its-stage) before recording it. If there's one natural solution, say so instead of inventing alternatives.
 
 ### Execute
 
