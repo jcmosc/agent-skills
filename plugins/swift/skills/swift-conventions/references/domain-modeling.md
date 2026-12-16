@@ -158,7 +158,7 @@ Keep types faithful to the model they represent. Don't leak a concept from anoth
 
 When code models a system it doesn't own, such as a framework, file format or protocol, include only what that system documents for its version: its public concepts, options and defaults. Leave out what its implementation happens to support, such as legacy aliases, deprecated features kept for compatibility, or settings its source reads but never mentions. Undocumented behavior can change in any release, so a model that includes it makes promises the system never made. When the model needs a detail that the documentation doesn't state but documented behavior depends on, keep it out of the public interface.
 
-Take what a concept contains from the same documentation. If the system's reference model puts a part inside a concept, such as a parser's syntax tree putting a statement's terminating semicolon inside the statement, then a type that writes the two together is that concept, not an adapter or an exception to it.
+Take what a concept contains from the same documentation. If the system's reference model puts a part inside a concept, such as a parser's syntax tree putting a statement's terminating semicolon inside the statement, then a type that writes the two together is that concept, not an adapter or an exception to it. The same goes for the members of a category: an enum of a language's binary operators holds what its grammar calls binary operators, not other tokens that happen to be written between two expressions.
 
 ```swift
 // AVOID: Includes a legacy key that the source reads but the documentation doesn't list.
