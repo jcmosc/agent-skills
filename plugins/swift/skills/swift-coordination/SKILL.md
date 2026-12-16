@@ -76,6 +76,12 @@ Hold each conversation where the work is:
 
 Don't relay questions, feedback or approvals from one workspace's conversation to another. The user can open each one, and relaying loses the code and context they need to decide. If a stage shows that the plan should change, discuss that change in the coordinating workspace, and leave design questions where they arose.
 
+### Brief agents only with what the user has said
+
+A brief contains what the user asked for and where to find the documents they can review, and nothing of your own. Don't embellish it, extrapolate from it, or add context, information or rules. The user doesn't see the brief, so they can't review or approve what you add, and the agent takes every line of it as coming from them.
+
+If you think an agent can't do its job without something the user hasn't said, tell the user before briefing it. Once they agree, it goes in `AGENTS.md` or somewhere else they can audit, not in the brief.
+
 ## Run a stage
 
 ### Start
