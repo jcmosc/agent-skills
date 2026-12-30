@@ -111,6 +111,8 @@ When a compile-time check is needed, put it in a generic constraint on an initia
 
 Conform a type to a protocol only if it is that kind of thing in its own right. Don't add a conformance just to satisfy a generic constraint somewhere else.
 
+The converse holds too. When a type is one of the standard library's concepts, such as a range of indices or a sequence, conform it to that protocol, even if what it describes lives in another domain, such as a slice of an array in generated code. The type then has the protocol's vocabulary and members, such as `contains(_:)`, instead of near-synonyms written by hand.
+
 Don't add protocols whose only purpose is test introspection, or protocols used only to iterate a small closed set of types. Enumerate that set explicitly instead.
 
 ## Prefer associated types and push erasure outward
