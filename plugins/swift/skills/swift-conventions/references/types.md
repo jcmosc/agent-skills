@@ -62,6 +62,33 @@ enum Outline {
 }
 ```
 
+A computed property on an enum has to mean something for every case. If it only applies to some of them, give those cases an enum of their own and declare it there, even if its cases overlap with the larger enum's. A `default` branch that returns a placeholder is the sign: it gives an answer where the question makes no sense, and the compiler stops pointing out new cases that need a real one. An enum that looks like a duplicate is worth keeping for this reason alone.
+
+```swift
+// AVOID: A comment has no precedence, and a new operator silently gets this one.
+extension Token {
+    var precedence: Precedence {
+        switch self {
+        case .plus: .additive
+        case .times: .multiplicative
+        default: .lowest
+        }
+    }
+}
+```
+
+```swift
+// PREFER: Only operators have a precedence, and each one has to state it.
+extension Operator {
+    var precedence: Precedence {
+        switch self {
+        case .plus: .additive
+        case .times: .multiplicative
+        }
+    }
+}
+```
+
 When modeling a value defined by a specification, cover every form the specification supports, not only the one you need right now. Name cases after the specification's grammar, and prefer flat associated values to nested cases.
 
 ## Use domain value types, not primitives
