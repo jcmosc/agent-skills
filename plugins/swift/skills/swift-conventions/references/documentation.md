@@ -96,6 +96,22 @@ Find the events that each subsystem sends.
 The events that each subsystem sends.
 ```
 
+Describe the subject, not how the page arranges it or how its content was worked out. A fragment that names the content and then says how it's sorted or chosen, in the form "The <things>, <arranged> by <quality>", is a telltale of generated text. It's terse and quippy, it doesn't read naturally, and it describes how the writer produced the list rather than what a reader does with it. The headings already show the arrangement. When the subject needs an introduction, write it as technical prose: say what the subject is, in full sentences, as one engineer would explain it to another. The same goes for the whole article: it documents the API for the people who use it, so it doesn't explain the principle that decides where an entry goes, or how to add one. Guidance for whoever maintains the documentation belongs in the project's contributor documentation.
+
+```markdown
+<!-- AVOID: Says how the list is organized, which the headings already show. -->
+# Shapes
+
+The shapes of a drawing, grouped by how they're filled.
+```
+
+```markdown
+<!-- PREFER: Says what a shape is. -->
+# Shapes
+
+A shape is a closed outline that a drawing fills or strokes, such as a rectangle or a path.
+```
+
 ## Style
 
 - Write precise technical prose, as one engineer writing for another. Avoid both colloquialisms and terse, mechanical phrasing.
