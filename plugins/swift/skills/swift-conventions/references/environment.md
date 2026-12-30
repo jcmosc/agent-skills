@@ -260,6 +260,25 @@ extension EnvironmentValues {
 }
 ```
 
+## Compute a default, don't replace the setting
+
+When a rule can derive a set of values, such as theme colors computed from a palette, the rule supplies the default of each setting. It doesn't take the settings' place. Keep the configuration type with a property for every value, and make the rule the default of each property, so a caller can still override one value and keep the rule for the rest. Removing the settings in favor of the rule leaves a caller who disagrees with one value no choice but to replace the whole rule.
+
+```swift
+// AVOID: The rule is the only source, so one color can't be changed on its own.
+extension Color {
+    static var accentForeground: Color { .derived(.accent, .foreground) }
+}
+```
+
+```swift
+// PREFER: The rule is each setting's default.
+struct AccentColors {
+    var foreground: Color = .derived(.accent, .foreground)
+    var background: Color = .derived(.accent, .background)
+}
+```
+
 ## Keep library defaults unopinionated
 
 A library's default values should be the most basic and least opinionated. Don't encode one consumer's conventions into the library's defaults. Keep a particular consumer's configuration separate from the library's.
