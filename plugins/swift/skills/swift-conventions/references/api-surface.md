@@ -228,3 +228,24 @@ Prefer typed results over strings: a method that returns `some Variant` can be c
 ## Keep sibling APIs symmetric
 
 Parallel types use the same argument labels, the same parameter order, and the same method shapes. If one kind of content has a `make…` method of a given shape, give its analogue the same shape. Keep argument order the same across siblings even when an external specification lists it differently.
+
+Methods that do the same thing for different kinds of value also take the same kind of argument. If `attach` takes a view builder for two kinds of attachment and a model value for a third, callers have to learn which kind goes with which form, and the odd one out looks different for a reason that they can't see. Choose one form that can express every kind. Information that only some kinds need, and that the form has no place for, goes in a modifier on the argument instead of a different type of argument, so that the form stays the same and types used only for passing it stay internal.
+
+```swift
+// AVOID: Two attachments are content, and the third is a public model value
+// that exists to carry a priority.
+func attach(@ContentBuilder _ caption: () -> Caption) -> some Content
+func attach(@ContentBuilder _ legend: () -> Legend) -> some Content
+func attach(_ source: Attachments.Source) -> some Content
+```
+
+```swift
+// PREFER: Every attachment is content, and a modifier adds the priority.
+func attach(@ContentBuilder _ caption: () -> Caption) -> some Content
+func attach(@ContentBuilder _ legend: () -> Legend) -> some Content
+func attach(@ContentBuilder _ source: () -> Source) -> some Content
+
+chart.attach {
+    SourceNote("Survey").attachmentPriority(1)
+}
+```
