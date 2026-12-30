@@ -140,6 +140,31 @@ extension EnvironmentValues {
 }
 ```
 
+## Stop a value at the reader it's meant for
+
+Some inherited values describe only the nearest reader below the place that sets them, such as whether a list's rows are its first row, not whether a nested list's rows are. Make that reader withhold the value from the subtree it builds, so that it never reaches a nested reader of the same kind. Don't leave the value flowing and have siblings or call sites cancel it with a neutral value: every such site is one a later change can forget, and a literal that exists only to undo something makes the API look wrong where it's called.
+
+This applies only to values scoped to one level. A value that describes the whole subtree, such as a theme or a scale, keeps flowing, and a subtree that needs a different one sets its own.
+
+```swift
+// AVOID: The row's nested content has to switch off a value meant only for the row.
+Row(isFirst: isFirst) {
+    title
+    detail.firstRow(false)
+}
+```
+
+```swift
+// PREFER: The row reads the value around all of its content, and the content
+// it builds starts without it.
+FirstRowReader { isFirst in
+    Row(isFirst: isFirst) {
+        title
+        detail
+    }
+}
+```
+
 ## Construct providers only where you set them
 
 Create an environment-configurable provider only at the point where its environment value is set. Everywhere else, read it from the environment. Put the behavior inside the provider, not in accessor or glue code around it.
