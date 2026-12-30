@@ -135,4 +135,9 @@ func fonts(in document: Document) -> [(font: Font, page: Page)]
 - Write precise technical prose, as one engineer writing for another. Avoid both colloquialisms and terse, mechanical phrasing.
 - Use only terms that the code or its domain defines. A term coined while designing or discussing a change means nothing to a reader who wasn't there. Say what it stands for with the names of the types and protocols involved: "conforms to the same protocols as `Content`", not "belongs to the same group as `Content`" when nothing defines such a group. If the concept needs a name of its own, define it in the code first.
 - Define a term by what it is in its domain, not by what the documented module does with it. A theming module's article defines a component as a reusable element of a user interface, not as an element that a theme styles: the second is one use of the concept, and it leaves the reader without its meaning.
+- Describe what a subject is and has, not what it lacks or which other symbol or page supplies the rest. "A popover's
+  fill and placement", not "A popover's fill and placement. Its text color is the surface's." The reader looking up a
+  subject needs its own contents, and an absence pointing elsewhere is a fact about the other subject, documented
+  there. State an absence only when it's a constraint a caller must respect, such as a reference the type doesn't
+  retain.
 - Wrap comments to the line length by hand, because the formatter won't.
