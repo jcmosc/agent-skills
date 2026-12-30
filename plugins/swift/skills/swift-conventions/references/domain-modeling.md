@@ -275,6 +275,20 @@ public enum ConfigurationKey: String {
 
 When special cases and workarounds start to accumulate around a type, ask whether the type is missing information. Adding that information to the model usually removes the special cases.
 
+A signature that's hard to write is the same signal. A `typealias` that exists only to name a deep stack of generic wrappers shows that one operation is doing several things, often because the same information is written to several places that then have to agree. Find the one place that should own the information, so that the signature becomes simple by itself. Hiding the stack behind a shorter name or a type eraser leaves the problem in place. An alias that names a concept of the domain isn't a sign of anything.
+
+```swift
+// AVOID: Every note is recorded three times, and the alias hides it.
+typealias NotedContent<C> = Modified<Modified<Modified<C, PageNotes>, SectionNotes>, WordNotes>
+```
+
+```swift
+// PREFER: Notes have one owner, and the pages read them from there.
+func note(_ note: Note) -> some Content {
+    modifier(NoteModifier(note: note))
+}
+```
+
 ## Write the general case
 
 When it makes the code simpler, write logic for the general case even if only a special case occurs in practice today. Code that assumes "this never happens" tends to grow guards and comments explaining why.
