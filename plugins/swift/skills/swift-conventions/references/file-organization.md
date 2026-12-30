@@ -6,6 +6,8 @@ A reader should be able to find a type from its name, and understand a folder fr
 
 Put each type in its own file, named after the type. Keep a type and its companion types, such as `Gauge` and `Gauge.Resolved`, in the same file rather than splitting them across paired files.
 
+Name a file of extensions after what they add, so that its name doesn't suggest they extend something else. Modifiers named `highlighted(by:)` that take a `Marker` go in `HighlightedModifiers.swift`, because `MarkerModifiers.swift` sounds like modifiers on markers.
+
 When adding a type to a family, follow the existing members exactly: the file name pattern, the namespace extension, and the documentation coverage.
 
 ## Folders mirror the domain
