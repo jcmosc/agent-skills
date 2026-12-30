@@ -250,6 +250,8 @@ When code models a system it doesn't own, such as a framework, file format or pr
 
 Take what a concept contains from the same documentation. If the system's reference model puts a part inside a concept, such as a parser's syntax tree putting a statement's terminating semicolon inside the statement, then a type that writes the two together is that concept, not an adapter or an exception to it. The same goes for the members of a category: an enum of a language's binary operators holds what its grammar calls binary operators, not other tokens that happen to be written between two expressions.
 
+Model each concept completely or leave it out. A type named after a documented concept says that it represents that concept, so if it covers only the parts needed so far, it looks finished when it isn't, and a `TODO` inside it doesn't tell callers. Include every documented part of the concepts you model, even those that nothing uses yet. If a concept is too large to model correctly now, leave out the whole concept. Concepts that nothing needs stay out too, because each can be [added later without modifying the others](api-surface.md#grow-by-addition-not-modification).
+
 ```swift
 // AVOID: Includes a legacy key that the source reads but the documentation doesn't list.
 public enum ConfigurationKey: String {
