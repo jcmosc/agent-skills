@@ -65,7 +65,7 @@ extension ImageCache: @unchecked Sendable {}
 - Keep related methods and overloads adjacent.
 - Keep a method next to the type that implements it, such as a modifier's extension method and its modifier struct. When a file holds several such pairs, finish one before starting the next, even if that repeats an extension, so that each feature reads in one place. Don't group declarations by kind, with all the extension methods at the top and all the structs at the bottom. Methods that share one type sit together beside it.
 - Keep property and parameter order consistent across related declarations.
-- Order the parts of a file the same way in every file of the same kind, so that a reader knows where to look. Before writing a new file, check how the files beside it order their declarations. For example, if the files that declare a modifier put the extension method before the type that it applies, do so in all of them. Follow the order that most of the existing files use, and don't reorder files that the change doesn't otherwise touch.
+- Order the parts of a file the same way in every file of the same kind, so that a reader knows where to look. Before writing a new file, check how the files beside it order their declarations. A file that declares a modifier puts the extension method that applies it first, before the modifier type, so that it opens with what callers use. Follow the order that most of the existing files use, and don't reorder files that the change doesn't otherwise touch.
 - Group conceptually related conditions together within an expression.
 
 ## Inline trivial helpers
