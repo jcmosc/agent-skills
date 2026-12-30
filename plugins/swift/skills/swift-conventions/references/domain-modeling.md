@@ -14,6 +14,12 @@ Suppose a label must shorten its text in a compact toolbar. The toolbar knows th
 
 Compare designs by how well they match the problem, and only then by how much code they change. A fix that stays within a sound model doesn't need this.
 
+## Design the foundation before what builds on it
+
+When one part of a design constrains others, settle it before designing the parts that depend on it. Its decisions are then fixed inputs to the dependent parts. Designed together, the dependent parts' needs pull the foundation out of shape, and its own design can't be seen apart from theirs.
+
+Suppose some values are derived from others. Design how a plain value is represented and composed first, as if nothing were derived. The derived values then build on that API instead of shaping it. If a dependent part turns out to be impossible on the foundation, that shows the foundation is wrong: change it then, for that reason.
+
 ## Build on the architecture that exists
 
 Once the model is clear, express each part with the mechanism the codebase already has for that role. If every control already gets its appearance through one style type, a new appearance rule belongs in that type, not in a second mechanism beside it.
