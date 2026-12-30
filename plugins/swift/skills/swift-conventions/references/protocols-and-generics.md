@@ -113,6 +113,26 @@ Conform a type to a protocol only if it is that kind of thing in its own right. 
 
 The converse holds too. When a type is one of the standard library's concepts, such as a range of indices or a sequence, conform it to that protocol, even if what it describes lives in another domain, such as a slice of an array in generated code. The type then has the protocol's vocabulary and members, such as `contains(_:)`, instead of near-synonyms written by hand.
 
+The same goes for two representations of one subject, such as views that are rendered and a plain model that is compared or merged. Each type belongs to one of them. A protocol that makes a view also vend the model blurs which one a caller is holding. When an API needs the model, it takes the model as a plain value, and whatever used to vend it becomes a function or property that returns one.
+
+```swift
+// AVOID: A view that exists to carry a value of another representation.
+protocol ComparableLabel: View {
+    var labelModel: LabelModel { get }
+}
+
+struct Legend<Label: ComparableLabel>: View {
+    init(@ViewBuilder label: () -> Label) { ... }
+}
+```
+
+```swift
+// PREFER: The model is an ordinary argument.
+struct Legend: View {
+    init(label: LabelModel) { ... }
+}
+```
+
 Don't add protocols whose only purpose is test introspection, or protocols used only to iterate a small closed set of types. Enumerate that set explicitly instead.
 
 ## Prefer associated types and push erasure outward
