@@ -10,6 +10,8 @@ Name a file of extensions after what they add, so that its name doesn't suggest 
 
 Put an extension that connects two types in the file of the one that depends on the other. An initializer that makes a general `Label` from a `Contact` goes in `Contact.swift`, so that `Label.swift` can be read without knowing that contacts exist.
 
+Put an extension that only one file uses in that file, and make it `fileprivate`, even if it extends a core type that has its own file. How an `OrderExporter` finds the line items of an `Order` is part of exporting, so it doesn't belong in `Order.swift`. Move it to the type's file once other files need it and it says something about the type in its own right.
+
 When adding a type to a family, follow the existing members exactly: the file name pattern, the namespace extension, and the documentation coverage.
 
 ## Folders mirror the domain
