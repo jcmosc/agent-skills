@@ -96,6 +96,14 @@ Read the code as it is now and check that the stage's purpose still makes sense.
 
 Then make the stage's decisions and record them. Bring public API design, and anything else the user would want to choose, to them as options with a recommendation. Decide the rest yourself, but [clear each decision with the user](#keep-context-with-its-stage) before recording it. If there's one natural solution, say so instead of inventing alternatives. A problem that the related packages already solve one way has one natural solution: follow that pattern, such as how another setting is read or another type conforms, and mention it, rather than offering options.
 
+### Design one problem at a time
+
+A stage usually holds several design problems, and some build on others: the decisions of one become constraints that the next is designed within. Before writing code, list these problems in order and confirm the list with the user. Then design the foundational one alone, and start on a problem that builds on it only once it has settled. Show the foundation through its simplest direct use, such as one case built and used by hand, not through the parts that will build on it.
+
+Split the work by design problem, not by what could land separately. While a problem is being designed, its code doesn't need to compile, pass tests or handle every case. It only needs to make that problem's decisions reviewable. Requirements, features and edge cases that belong to a later problem wait for it, even though the stage can't finish without them. Solved early, they pull the foundation toward their needs and bury its design among secondary concerns. Revisit the foundation only when a later problem shows that it can't be built on.
+
+Suppose a stage adds caching to a networking layer. How a response is identified and stored is the foundation. Eviction, invalidation and persistence each build on that. Designing them alongside it mixes four sets of decisions into one diff, and none of them can be judged on its own.
+
 ### Execute
 
 Get the code in front of the user quickly. Builds, tests and linters are slow, and running them on a design that the user then changes is wasted work, so leave them until the code is approved. Before then, run something only to answer a question that shapes the design, such as reproducing a bug.
