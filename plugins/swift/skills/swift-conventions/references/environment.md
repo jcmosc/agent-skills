@@ -29,6 +29,33 @@ func cornerRadius(in environment: EnvironmentValues) -> Double {
 
 Apply the pattern to every similar type. A configuration value that is environmental for four types and hard-coded for the fifth is a bug waiting to happen.
 
+## Name a value passed down for where it's set
+
+An environment value, or any other contextual input that a subtree inherits, states a fact about the place that sets it, in that place's terms. It doesn't say what one reader deep in the subtree should do with it. Each reader decides its own behavior from the fact, so a new reader can use the same value, and the name still makes sense at the call site that sets it, where the reader isn't visible.
+
+```swift
+// AVOID: The table view sets a value named after the effect on one descendant.
+.environment(\.hidesRowSeparators, true)
+```
+
+```swift
+// PREFER: The value says where the subtree is, and each row chooses
+// what that means for it.
+.environment(\.isInsideSidebar, true)
+```
+
+Name the value for what it is, not for the feature or subtree that sets or reads it, and not after one particular value it holds. This holds even when only one context uses it today. A context in the name, such as `previewTheme` or `onboardingUserName`, ties the value to that context. A reader elsewhere then needs a second value for the same fact, and the name stops being accurate once another context sets it.
+
+```swift
+// AVOID: Named after the one feature that sets it.
+@Entry var previewDocumentURL: URL? = nil
+```
+
+```swift
+// PREFER: Named for what it holds, wherever it's set.
+@Entry var documentURL: URL? = nil
+```
+
 ## Construct providers only where you set them
 
 Create an environment-configurable provider only at the point where its environment value is set. Everywhere else, read it from the environment. Put the behavior inside the provider, not in accessor or glue code around it.
