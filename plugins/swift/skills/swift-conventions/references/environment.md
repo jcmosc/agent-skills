@@ -165,6 +165,26 @@ FirstRowReader { isFirst in
 }
 ```
 
+## Resolve in the environment you're given
+
+A provider derives its value from the environment it's handed. It doesn't copy the environment, set a value in the copy and resolve something else in it as if an ancestor had set that value. Doing so fakes a fact about the place above the reader. No other reader in the subtree sees it, and the fallback is hidden inside resolution instead of stated where the value is read. Apply the fallback where the value is read and choose the result from it. If a whole subtree should see the value, the component that establishes that context sets it for its subtree.
+
+```swift
+// AVOID: Resolves the base color as if an ancestor had set the tint.
+func resolve(in environment: EnvironmentValues) -> Color.Resolved {
+    var environment = environment
+    environment.tint = environment.tint ?? environment.defaultControlTint
+    return base.resolve(in: environment)
+}
+```
+
+```swift
+// PREFER: Reads the fallback and picks that tint's color.
+func delegate(in environment: EnvironmentValues) -> Color {
+    .fillBackground(of: environment.tint ?? environment.defaultControlTint)
+}
+```
+
 ## Construct providers only where you set them
 
 Create an environment-configurable provider only at the point where its environment value is set. Everywhere else, read it from the environment. Put the behavior inside the provider, not in accessor or glue code around it.
