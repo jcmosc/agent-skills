@@ -107,6 +107,7 @@ return children
 - Don't add optimizer attributes such as `@inline(never)` without a concrete, demonstrated reason, and remove existing ones that lack one.
 - Prefer optimizations with no observable side effects that keep method signatures and type layouts unchanged, even if the gain is smaller. Exploit existing invariants, such as sortedness, before changing behavior.
 - Keep a batch operation semantically equivalent to its single-item version.
+- When the system already has a mechanism for avoiding repeated work, such as a dependency graph that memoizes results, make that mechanism cover the slow case instead of adding a cache beside it in callers or tests. A second cache hides the mechanism's shortcoming from everyone else who pays for it, and it has to be kept consistent with the first.
 
 ## Fix the root cause
 
