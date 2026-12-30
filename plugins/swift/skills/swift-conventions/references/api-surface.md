@@ -249,3 +249,39 @@ chart.attach {
     SourceNote("Survey").attachmentPriority(1)
 }
 ```
+
+## Hand a builder closure one configuration value
+
+A type that calls a caller's builder closure with what it provides, as a style's `makeBody(configuration:)` does, hands it a single value named for the type: `Gallery` hands a `GalleryConfiguration`. The configuration names each part at the call site, and a part added later is a new property instead of a new closure parameter that breaks every caller. Give every type of that kind its own configuration, including internal ones, so that siblings have the same shape.
+
+Content that the configuration holds for the caller to place, such as the type's own content, is a non-generic placeholder type, like a style configuration's `Content`, so that the configuration doesn't become generic over the caller's content.
+
+A closure that receives one value that's already a concept of its own, such as the value of a preference that it reads, takes that value directly.
+
+```swift
+// AVOID: Positional parameters, and a configuration that would be generic over the content.
+public struct Gallery<Content, Layout> {
+    public init(
+        @ContentBuilder content: () -> Content,
+        @ContentBuilder layout: @escaping (Captions, Thumbnails, Placeholder<Content>) -> Layout
+    )
+}
+```
+
+```swift
+// PREFER
+public struct Gallery<Content, Layout> {
+    public init(
+        @ContentBuilder content: () -> Content,
+        @ContentBuilder layout: @escaping (GalleryConfiguration) -> Layout
+    )
+}
+
+public struct GalleryConfiguration {
+    public struct Content: ContentAlias { ... }
+
+    public var captions: Captions
+    public var thumbnails: Thumbnails
+    public var content: Content { Content() }
+}
+```
