@@ -115,6 +115,30 @@ Be deliberate about returning unordered collections. If callers will iterate the
 
 Don't add a factory method or convenience initializer alongside an existing mechanism that already covers the case. Two routes to the same result double the API to document and drift apart over time.
 
+## Create a type with its initializer, not a member of another type
+
+A type represents one strictly defined concept, and its properties describe that concept. To get from one type to another, use an initializer on the result that takes the source. The result then has a name at the call site, and the source doesn't have to know about every type that can be made from it. A property or method that only leads to another type blurs the boundary between the two and invites chains of calls that hide what is being made.
+
+Modifiers are different, because they return a changed version of the same kind of value.
+
+```swift
+// AVOID: A report isn't made of charts, so `barChart` doesn't describe it.
+extension Report {
+    public var barChart: some Content { ... }
+}
+
+report.barChart
+```
+
+```swift
+// PREFER: The chart is its own concept, and says what it's made from.
+public struct BarChart: Content {
+    public init(_ report: Report) { ... }
+}
+
+BarChart(report)
+```
+
 ## Return opaque types from modifiers
 
 Public modifier methods return `some Protocol`, not concrete wrapper types such as `ModifiedContent`. The concrete type is an implementation detail; exposing it freezes it into the API.
