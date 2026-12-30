@@ -53,7 +53,8 @@ The rejected version breaks most of these rules:
   A type whose appearance comes from a style doesn't say so, or name the style that applies by default: that's true of
   every styled type, and it changes nothing about how a caller uses this one.
 - **Rationale, narration, and history.** Why an approach was chosen, how the change was made, or what the task asked for.
-- **Other projects.** Don't name other projects or their symbols, even when the code was ported from one.
+- **Other projects.** Don't name other projects or their symbols, even when the code was ported from one. Don't point to
+  another repository's documentation for the rest of a subject, or list how this project differs from it.
 
 When a comment is redundant, delete it rather than rewording it.
 
