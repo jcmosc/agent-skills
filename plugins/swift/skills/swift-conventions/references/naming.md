@@ -74,6 +74,8 @@ enum Emphasis {
 
 Use the vocabulary of the domain or specification being modeled, such as a grammar's production names or an accessibility standard's terms. Take it from the terms that the domain's users and documentation use, not from the internals of one implementation, whose names often describe a step in its process. Don't substitute near-synonyms, and never invent jargon. When a name matches a well-known term elsewhere in the Swift ecosystem, such as a standard library or swift-algorithms function, make sure it means the same thing or choose another name. The same goes for a name that follows the pattern of a well-known one: in a library modeled on SwiftUI, `EquatableChart` reads as the counterpart of `EquatableView`, which skips updates when its value is unchanged, so a chart that can merely be compared needs another name.
 
+When several terms of art could apply, choose the one whose definition is what the thing is. Don't choose a term for the mechanism that produces the thing, such as `Merged` for declarations a generator writes by combining partial ones: the merge is how they're made, not what they are, and they're `Synthesized`. Rule out a term whose definition contradicts the thing, too: an `Implicit` declaration is one the output never writes. In a domain without a term for an operation, name the operation for what it means in that domain, not for its effect on the data: a helper that keeps a scope's symbols from reaching outer scopes binds them (`bindingSymbols()`), whereas `removingSymbols()` only describes what happens to a collection.
+
 ## Follow Apple vocabulary
 
 - Spell out case names the way SwiftUI does: `small`, `medium`, `extraLarge`, not `sm`, `md`, `xl`.
