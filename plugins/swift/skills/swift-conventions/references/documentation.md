@@ -42,6 +42,8 @@ The rejected version breaks most of these rules:
 - **Marketing.** "Efficiently" doesn't help anyone use the API.
 - **Comparisons and padding.** "Unlike `ChartStyle`…" and `- SeeAlso` entries that add nothing.
 - **Implementation and encoding details.** How the value is evaluated, how inputs are escaped, and which logs are emitted.
+  This includes what takes effect when an optional setting or an override isn't set, such as a default or another
+  setting it falls back to. Say what the setting controls, and leave its fallbacks to the code that applies them.
 - **Repeating a general mechanism.** Explain a mechanism once, where it is defined, not in every symbol that uses it.
   A type whose appearance comes from a style doesn't say so, or name the style that applies by default: that's true of
   every styled type, and it changes nothing about how a caller uses this one.
