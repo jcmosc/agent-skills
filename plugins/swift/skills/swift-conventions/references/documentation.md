@@ -112,6 +112,24 @@ The shapes of a drawing, grouped by how they're filled.
 A shape is a closed outline that a drawing fills or strokes, such as a rectangle or a path.
 ```
 
+## Write sentences, not a noun with modifiers after a comma
+
+Don't write a description in the form "<thing>, <modified>", where a noun phrase is followed by a comma and phrases that qualify it, such as "each with…", "at each of…", "grouped by…" or "which is…". The form is a telltale of generated text. It's terse and quippy, it doesn't read naturally, and it tends to describe how the writer produced the thing rather than what a reader does with it. Name the thing in a short summary, then give each further fact a full sentence with its own subject and verb. This applies to doc comments, articles, and text that users see, such as labels and messages. A qualifier that's needed to say which thing is meant belongs in the noun phrase, without a comma: "the declarations that are outside a rule". A comma is fine before examples that start with "such as", and between the clauses of a full sentence.
+
+```swift
+// AVOID: Two facts trail the noun, and "each" could refer to the fonts or the sizes.
+/// Every font of a document, at each of the sizes it's used in, each with the page it first appears on.
+func fonts(in document: Document) -> [(font: Font, page: Page)]
+```
+
+```swift
+// PREFER
+/// Returns the fonts that a document uses.
+///
+/// A font is returned once for each size it's used in. Every font is paired with the page it first appears on.
+func fonts(in document: Document) -> [(font: Font, page: Page)]
+```
+
 ## Style
 
 - Write precise technical prose, as one engineer writing for another. Avoid both colloquialisms and terse, mechanical phrasing.
