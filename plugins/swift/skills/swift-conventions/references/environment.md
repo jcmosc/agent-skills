@@ -56,6 +56,35 @@ Name the value for what it is, not for the feature or subtree that sets or reads
 @Entry var documentURL: URL? = nil
 ```
 
+## Give each component its own setting for every shared one
+
+When a setting applies to every component of a kind, such as how controls show focus, give each component that reads it a setting of its own too, named for the component, and let the component's setting take precedence over the shared one. Do this for every shared setting the component reads, even when no design has a reason to set the components differently. The component then reads only its own settings and states its fallbacks in one place, so its file describes it in its own terms, and a later need to set one component differently needs no change to its code.
+
+This applies to settings that configure a component. A value that describes the surrounding context, such as the platform, the scale or where output is written, stays shared, because there is nothing about the component to set differently.
+
+```swift
+// AVOID: The row reads the shared setting directly, so it has no setting of its own.
+extension EnvironmentValues {
+    @Entry var focusStyle: FocusStyle? = nil
+}
+
+struct Row {
+    @Environment(\.focusStyle) var focusStyle
+}
+```
+
+```swift
+// PREFER: The row has its own setting, which falls back to the shared one and then to its default.
+extension EnvironmentValues {
+    @Entry var focusStyle: FocusStyle? = nil
+    @Entry var rowFocusStyle: FocusStyle? = nil
+
+    var rowStateStyles: Row.StateStyles {
+        Row.StateStyles(focus: rowFocusStyle ?? focusStyle ?? .ring)
+    }
+}
+```
+
 ## Construct providers only where you set them
 
 Create an environment-configurable provider only at the point where its environment value is set. Everywhere else, read it from the environment. Put the behavior inside the provider, not in accessor or glue code around it.
