@@ -192,6 +192,8 @@ extension Shape {
 }
 ```
 
+Declare a modifier, public or internal, on the most specific protocol that describes everything it applies to, not on the general one that happens to compile. If no protocol is that specific, declare it on the concrete type. A modifier that only makes sense for text belongs on `TextContent`, so that it can't be called on, or suggested for, content it has no meaning for. If a call site has lost the refined type, fix that instead of widening the modifier. Modifiers that apply to any content, such as padding, stay on the general protocol.
+
 Where refined protocols matter to call sites, a modifier method returns the protocol that it's declared on, so that a modified value can still be used where the refined type is required. Call sites never pass a modifier to the general `modifier(_:)` method to keep the refined type. If no convenience method returns the type that a call site needs, add one. Only convenience methods call `modifier(_:)`.
 
 The general `environment(_:_:)` method isn't a substitute for a convenience method either. Where an environment value has a method that sets it, call that method, and if its result loses the refined type, declare it on the refined protocol too. The named method says what is being set and keeps the key path out of call sites. Call `environment(_:_:)` directly only for a value that has no method of its own.
