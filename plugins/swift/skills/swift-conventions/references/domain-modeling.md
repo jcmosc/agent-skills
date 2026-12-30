@@ -26,6 +26,28 @@ Once the model is clear, express each part with the mechanism the codebase alrea
 
 When something doesn't go through the established mechanism, that gap is the problem to fix. Bring the exception under the mechanism instead of designing around it, because a design that accommodates one exception makes every other case pay for it. Replace the mechanism only when the model shows that its role is wrong, not because one case doesn't use it yet.
 
+## Migrate a family of types completely
+
+Related types that play the same role follow one convention. When some of them move to a new one, such as a new namespace, representation or protocol, the whole family moves in the same change and the old form goes. A family split between two conventions makes readers look for a difference that isn't there, and every new member has to pick a side.
+
+Decide who belongs by role, not by which types the change happened to make unused. Types that only share a namespace or a folder with the family, but do a different job, stay as they are.
+
+```swift
+// AVOID: One event still wraps the old payload, while its siblings hold their own fields.
+enum Event {
+    struct Opened { var payload: Payload.Opened }
+    struct Closed { var reason: String }
+}
+```
+
+```swift
+// PREFER: Every event holds its own fields, and the old payload types are gone.
+enum Event {
+    struct Opened { var url: URL }
+    struct Closed { var reason: String }
+}
+```
+
 ## Draw boundaries where the domain draws them
 
 Each module, type, or function owns one concept, and its interface is expressed in that concept's terms. Signs that an abstraction has crossed a boundary:
