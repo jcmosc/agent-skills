@@ -293,6 +293,20 @@ func note(_ note: Note) -> some Content {
 
 When it makes the code simpler, write logic for the general case even if only a special case occurs in practice today. Code that assumes "this never happens" tends to grow guards and comments explaining why.
 
+The same goes for how many elements a collection holds. Code that takes `first` or `last` because only one element can occur relies on knowledge of whatever filled the collection, and nothing shows it when that changes, even if the access can't crash. Handle every element, so that the code is right for any count. If there really is only ever one, make the type say so by passing the element instead of a collection. Taking `first` is fine when being first is what matters, such as the highest-priority match.
+
+Assuming the count is also fine when a reader can see why it holds, because the code that fills the collection is in the same lexical scope as the access. Even then, check whether the code would read better without the collection.
+
+```swift
+// AVOID: Knows that a drop only ever delivers one file, and ignores the rest.
+let attachments = drop.files.first.map { [position: $0] } ?? [:]
+```
+
+```swift
+// PREFER: Right for any number of files.
+let attachments = Dictionary(uniqueKeysWithValues: zip(position..., drop.files))
+```
+
 ## Don't couple concepts that merely coincide
 
 If two sets happen to contain the same members today, don't derive one from the other unless that relationship is inherent. Model them independently so either can change.
