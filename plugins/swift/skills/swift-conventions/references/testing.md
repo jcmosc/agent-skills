@@ -27,6 +27,31 @@ Before writing a test, name the logic that could be wrong: a computation, a bran
 
 When a test of real behavior depends on such a declaration, set it in the test instead of relying on the one in the code. If changing a declaration on purpose breaks a test, don't update the expected value to match. Remove the test, or rewrite it to test behavior.
 
+## Test the API as it's meant to be used
+
+A test is an example of correct use, and what it expects becomes designed behavior. Before writing one, check that a caller should do what it does and that its expected output is valid. A test of a misuse makes an accident look like a requirement, and later designs get bent to keep it passing. If a misuse has a defined result, such as a diagnostic or a precondition failure, test that result.
+
+```swift
+// AVOID: The query reads a table that was never joined, so the SQL is invalid.
+// The test requires the table to be listed anyway.
+@Test func listsTables() {
+    let query = Query { Column("name", of: users) }
+    #expect(query.sql == "SELECT users.name")
+    #expect(query.tables == ["users"])
+}
+```
+
+```swift
+// PREFER: The query is one that a caller would write.
+@Test func listsTables() {
+    let query = Query(from: users) { Column("name", of: users) }
+    #expect(query.sql == "SELECT users.name FROM users")
+    #expect(query.tables == ["users"])
+}
+```
+
+When an existing test stands in the way of a better design, check whether it describes correct use before designing around it. If it doesn't, fix the test.
+
 ## Test mechanics, not configured values
 
 ```swift
