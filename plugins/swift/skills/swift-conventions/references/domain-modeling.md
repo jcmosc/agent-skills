@@ -105,6 +105,26 @@ Share code only when it represents the same concept, not just when it looks alik
 
 The exception is logic that encodes the same rule or invariant. Consolidate it immediately, because diverging copies of a rule are a defect.
 
+## An extension says something true of the type it extends
+
+A member states a fact about every value of its type, so add one only if the fact holds without knowing the call site. An array of orders doesn't have a customer, even if each order does and one caller happens to pass orders that share one. Shorter code at the call site doesn't justify a member that misstates the model. Write the logic where it's used, or find the concept that does have the property. A collection can have members that describe the collection, such as its total or its elements in a certain order. It can also have one that returns every element of a kind, such as `invoices`. A singular `invoice` would hide that it picks the first or last, so the caller makes that choice where it can be seen: `documents.invoices.first`. A method that searches the elements, such as `invoice(for:)`, hides the same choice if more than one could match, even if its documentation says that it returns the first. Put the question to one element, as `document.isInvoice(for:)`, and let the caller decide what several matches mean.
+
+```swift
+// AVOID: Orders don't have one customer. This picks one and hides the rest.
+extension [Order] {
+    var customer: Customer? { lazy.compactMap(\.customer).first }
+}
+
+notify(orders.customer)
+```
+
+```swift
+// PREFER: Each order has its own customer.
+for order in orders {
+    notify(order.customer)
+}
+```
+
 ## A wrapper still represents what it wraps
 
 A type that wraps another should still mean the same thing: a validated identifier is still an identifier. Model a new concept as a separate type that *uses* the wrapped one, rather than adding unrelated properties to the wrapper.
