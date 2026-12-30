@@ -14,7 +14,7 @@ Three ideas drive everything below:
 
 Use your environment's own tools and guidance to create workspaces and run agents. If the change fits in one stage, skip the plan and go to [Run a stage](#run-a-stage).
 
-If a stage touches a package that other packages depend on, or needs a change in one of its dependencies, read [references/multiple-packages.md](references/multiple-packages.md) before planning it. Updating the pins in downstream packages is part of that stage, not something to leave for later.
+If a stage touches a package that other packages depend on, or needs a change in one of its dependencies, read [references/multiple-packages.md](references/multiple-packages.md) before planning it. A downstream package is part of the stage only if its own code has to change. Its pin is updated with that code, not on its own.
 
 ## Plan the stages
 
@@ -54,7 +54,7 @@ Clear every rule of your own with the user before you write it in the plan or a 
 
 ### Give every repository's change its own workspace and agent
 
-Each repository that a stage changes gets its own workspace, with its own agent running in it. This includes a small upstream fix, a pin update, and a change split off along the way. Never create a workspace without an agent, and never edit one workspace from another. The user reviews each change by opening its workspace and talking to the agent that made it, so a workspace with nobody in it can't be reviewed.
+Each repository that a stage changes gets its own workspace, with its own agent running in it. This includes a small upstream fix, a small downstream adaptation, and a change split off along the way. Never create a workspace without an agent, and never edit one workspace from another. The user reviews each change by opening its workspace and talking to the agent that made it, so a workspace with nobody in it can't be reviewed.
 
 If your environment supports nested workspaces, nest them to match the work, so that the user can find each change under the stage it belongs to:
 

@@ -7,7 +7,7 @@ An upstream change that is useful and can be judged by itself is still better as
 ## Contents
 
 - [Know what a pin protects](#know-what-a-pin-protects)
-- [Update downstream pins in the same stage](#update-downstream-pins-in-the-same-stage)
+- [Update a pin when the package's code changes](#update-a-pin-when-the-packages-code-changes)
 - [Develop against local checkouts](#develop-against-local-checkouts)
 - [Land in dependency order](#land-in-dependency-order)
 - [Add a package partway through](#add-a-package-partway-through)
@@ -18,13 +18,15 @@ Don't assume that an upstream change breaks downstream packages. A package with 
 
 Check that the pin exists first. Without a committed `Package.resolved`, a version range or branch requirement can pick up the new code. A pin also protects only the package being built, because SwiftPM ignores the `Package.resolved` files of its dependencies.
 
-## Update downstream pins in the same stage
+## Update a pin when the package's code changes
 
-An upstream change isn't finished until downstream packages use it. Update the pin in every downstream package that the user maintains, even where no other code changes. Don't leave it to automation, a later change or another person, even if that's how it happens today.
+Every downstream pull request changes that package's own code, and carries the pin update that the code needs. A pull request that changes only `Package.resolved` costs a workspace, a review and a CI run, and gains the package nothing that its next real change won't bring. Until then it keeps building against its old pin, which isn't unfinished work, so don't add a stage or a follow-up for it.
 
-1. While planning, find the packages that pin the one you're changing, whether they depend on it directly or through another package.
-2. Once the user has approved the code in every repository, build and test each one against the local checkout. Do this before opening any pull request, while the upstream design can still change.
-3. Land each update with the stage. If the requirement in `Package.swift` excludes the new version, update that too.
+A package that needs the upstream result without changing its own code, such as a bug fix that it's waiting for, is the exception. There, the pin update is the change.
+
+1. While planning, find the packages that pin the one you're changing, whether they depend on it directly or through another package. Look at how each uses what changes to see whether its code has to change, and build it against the local checkout if that doesn't settle it. Only those that do are part of the stage.
+2. Once the user has approved the code in every repository, build and test each downstream package in the stage against the local checkout. Do this before opening any pull request, while the upstream design can still change.
+3. Land the code change and the pin update together, with the stage. If the requirement in `Package.swift` excludes the new version, update that too. The new pin also brings in every upstream change since the old one, so check for effects that don't come from this stage.
 
 If adapting a package is too big for this stage, add a later stage that updates its pin and adapts its code together. Show in the plan that the package is still on the old version.
 
