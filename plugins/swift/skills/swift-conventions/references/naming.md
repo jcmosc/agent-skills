@@ -54,6 +54,8 @@ Keep qualifiers in a property name while they still carry meaning (`changedDebug
 
 If a word already means something in the codebase, don't use it for a second concept. Pick a distinct word. The same goes for prefixes and suffixes that mark a type's role. If `Styled…` names the types that a style's `makeBody(configuration:)` returns, don't also use it for the type that the style is applied to.
 
+The converse holds too: one concept has one word, in names and in documentation. If a case for rejected files is called `unsupported`, the property that tests for it is `isSupported`, not `isHandled`. A second word makes the reader look for a difference that isn't there. This includes the doc comments of a type's own members: describe a `property` as a property, not as a "part", and keep the word that the surrounding documentation already uses for the concept rather than paraphrasing it, such as "appearance" for a variant. A name built from another type's name keeps that name's form: a type derived from a `LayoutDescriptor` isn't a `DescribedLayout`, because a changed form reads as a different concept.
+
 ```swift
 // AVOID: "level" already means nesting depth throughout the module.
 enum Emphasis {
