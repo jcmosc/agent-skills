@@ -2,7 +2,7 @@
 
 A doc comment is written for the code that will use the symbol. It says what a caller needs to know and can't infer from the name and type. Everything else — how it works, why it was built this way, what it replaced — doesn't belong in a doc comment.
 
-These rules also apply to code comments.
+These rules also apply to code comments, and to the documents in a repository, such as its README, guides and design documents.
 
 ## What to document
 
