@@ -112,6 +112,34 @@ extension EnvironmentValues {
 }
 ```
 
+## Model the configuration that a value comes from
+
+An environment value is something real in the domain, such as a setting of a configuration file, a project or a device, not a piece of output that one reader happens to need. Model that thing as its own type, with each of its parts in its own terms, and let the reader derive what it needs from it. A string that one site assembles and another splices into output skips the model. It can't be checked, a second reader can't use it, and it breaks as soon as the real configuration takes a form that the string didn't anticipate.
+
+```swift
+// AVOID: A prefix that the reader joins to a path, standing in for the app's import configuration.
+extension EnvironmentValues {
+    @Entry var componentsImportPrefix: String = "@/components"
+}
+```
+
+```swift
+// PREFER: The app's configuration as it's written, from which the reader resolves an import.
+struct AliasMapping {
+    var pattern: String
+    var targets: [String]
+}
+
+struct ExampleApp {
+    var aliases: [AliasMapping]
+    var componentsDirectory: String
+}
+
+extension EnvironmentValues {
+    @Entry var exampleApp: ExampleApp = ...
+}
+```
+
 ## Construct providers only where you set them
 
 Create an environment-configurable provider only at the point where its environment value is set. Everywhere else, read it from the environment. Put the behavior inside the provider, not in accessor or glue code around it.
