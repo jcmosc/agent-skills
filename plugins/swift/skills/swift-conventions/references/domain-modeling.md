@@ -199,6 +199,23 @@ AvatarStack {
 
 A type that models a whole made of specific parts, such as a search field with its icon and clear button, isn't a container, and composes those parts itself.
 
+The same holds for a collection: it contains only the elements it models. Values that lie beyond every instance, as infinities lie beyond every number, aren't elements or positions of the collection, so neither the collection nor a search over it represents them. Search with the standard algorithms, such as `first(where:)` or `lastIndex(where:)` on a slice, which return `nil` when nothing matches, and let the caller that knows what lies beyond supply it with `??`.
+
+```swift
+// AVOID: The collection has positions it doesn't contain, and a custom search that returns them.
+struct Samples: RandomAccessCollection {
+    enum Position { case minimum, sample(Int), maximum }
+    func firstPosition(after: Position, where: (Double) -> Bool) -> Position { ... }
+}
+```
+
+```swift
+// PREFER: The collection holds its samples, and the caller supplies the bound when the search finds nothing.
+struct Samples: RandomAccessCollection { ... }
+
+let level = samples.indices[start...].first { samples[$0] >= threshold }.map(Level.sample) ?? .maximum
+```
+
 ## Keep core values independent of output formats
 
 Core value types are plain data that describe a value. Conversions to a particular output format live in the layer that produces that output, so the core doesn't change when a new output is added.
