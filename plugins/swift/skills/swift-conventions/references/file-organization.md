@@ -8,6 +8,8 @@ Put each type in its own file, named after the type. Keep a type and its compani
 
 Name a file of extensions after what they add, so that its name doesn't suggest they extend something else. Modifiers named `highlighted(by:)` that take a `Marker` go in `HighlightedModifiers.swift`, because `MarkerModifiers.swift` sounds like modifiers on markers.
 
+Put an extension that connects two types in the file of the one that depends on the other. An initializer that makes a general `Label` from a `Contact` goes in `Contact.swift`, so that `Label.swift` can be read without knowing that contacts exist.
+
 When adding a type to a family, follow the existing members exactly: the file name pattern, the namespace extension, and the documentation coverage.
 
 ## Folders mirror the domain
