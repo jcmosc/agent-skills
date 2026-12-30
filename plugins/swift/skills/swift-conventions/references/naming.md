@@ -84,6 +84,7 @@ When several terms of art could apply, choose the one whose definition is what t
 - Shape signatures like their Apple analogues, for example `value(at:relativeTo:)` in the style of `UnitCurve`.
 - Use the standard library's and Apple's phrasing for common qualifiers, not a synonym, because readers already know what it promises. An operation that does its work only when it's necessary ends in `IfNeeded`, as `layoutIfNeeded()` does: `quotedIfNeeded()`, not `quotedWhereNeeded()` or `quotedWhenNecessary()`.
 - Use standard words: a `Predicate` with `evaluate(in:)`, not a `Condition` with `isSatisfied`.
+- A value that describes something by its attributes, so that the thing can be made from it, is a `…Descriptor`, as `UIFontDescriptor` and SwiftData's `FetchDescriptor` are: `ColorDescriptor`, not `ColorParts`, `ColorSpec` or `ColorAttributes`. A value that only identifies an existing thing so it can be looked up is an identifier or key instead.
 - Don't abbreviate package, target, or directory names (`Documentation`, not `Docs`).
 - A macro may share its protocol's name, as `@Observable` and `Observable` do.
 
