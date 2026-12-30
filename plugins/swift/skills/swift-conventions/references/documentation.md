@@ -44,6 +44,11 @@ The rejected version breaks most of these rules:
 - **Implementation and encoding details.** How the value is evaluated, how inputs are escaped, and which logs are emitted.
   This includes what takes effect when an optional setting or an override isn't set, such as a default or another
   setting it falls back to. Say what the setting controls, and leave its fallbacks to the code that applies them.
+- **The requirements the code was written to meet.** A property or method's doc comment says what it is or controls,
+  in the terms a caller uses to choose it. It doesn't restate the conditions its implementation satisfies, such as a
+  threshold it meets, the other cases it covers, or how the state it describes comes about. "Whether a disabled row
+  keeps its contrast", not "Whether a row that its disabled style dims stays opaque enough to keep its text readable,
+  along with its children". Those conditions belong in the code and its tests.
 - **Repeating a general mechanism.** Explain a mechanism once, where it is defined, not in every symbol that uses it.
   A type whose appearance comes from a style doesn't say so, or name the style that applies by default: that's true of
   every styled type, and it changes nothing about how a caller uses this one.
