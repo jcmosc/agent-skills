@@ -57,6 +57,8 @@ public struct Alert {
 
 Don't pass a value that the function can read from an argument it already receives, such as the environment, or compute from another parameter. Remove such parameters when a refactor makes them redundant.
 
+The same goes for a modifier chained onto a value. If a type is created from a model that already holds a fact, its initializer takes the fact from there, so that callers don't have to restate it and can't forget to: `Avatar(user)` uses the user's accessibility label, without `.accessibilityLabel(user.name)` at every call. Keep the modifier for values that aren't created from the model.
+
 ```swift
 // AVOID: `scale` is already in the environment the function receives, so
 // the two can disagree.
