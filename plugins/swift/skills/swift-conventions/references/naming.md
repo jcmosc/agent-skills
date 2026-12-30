@@ -79,6 +79,7 @@ When several terms of art could apply, choose the one whose definition is what t
 ## Follow Apple vocabulary
 
 - Spell out case names the way SwiftUI does: `small`, `medium`, `extraLarge`, not `sm`, `md`, `xl`.
+- Name a type that chooses how something visibly responds to a state for the state followed by `Effect`, as `HoverEffect` and `SymbolEffect` are, and name its cases with verbs for what happens, as `.highlight`, `.lift` and `.bounce` are: `DisabledEffect.dim`, not `.dimmed`, which names the result rather than the effect. Name the part that changes when the verb alone is vague (`adjustBackground`). Prefer a verb that says what is done to a vague one: `DisabledEffect.tint` sets the disabled colors, where `recolor` says only that some color changes. Leave out a value that the type already implies, so `tint` needs no `Disabled`, because no other color makes sense for a disabled effect. Add the value only when the type admits several, such as a theme's tint and its accent. Don't repeat the type's own word in a case, so a `HighlightEffect` has no `.highlight`.
 - Follow the Swift API Design Guidelines: use the `form` prefix for in-place mutating methods, and labels with standard-library precedent, such as `offsetBy:` rather than `by:` when the integer could be misread as a factor.
 - Shape signatures like their Apple analogues, for example `value(at:relativeTo:)` in the style of `UnitCurve`.
 - Use standard words: a `Predicate` with `evaluate(in:)`, not a `Condition` with `isSatisfied`.
