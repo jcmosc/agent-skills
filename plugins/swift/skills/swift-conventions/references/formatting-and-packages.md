@@ -25,7 +25,7 @@ var header: some View { ... }
 
 ## Small idioms
 
-- Use `append(contentsOf:)` to append a sequence.
+- Use `append(contentsOf:)` to append a sequence, not `+=`, so that code building one collection uses the append methods throughout.
 - Use the `anyAppleOS` form of `@available` when every Apple platform shares the same version.
 
 ```swift
