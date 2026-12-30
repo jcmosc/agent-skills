@@ -139,6 +139,41 @@ public struct BarChart: Content {
 BarChart(report)
 ```
 
+## Give each concept its own construct, and compose them
+
+Each initializer, method, modifier or type stands for one concept, and its name says which. Larger concepts are made by composing smaller ones, so a construct can use as many others as its own concept is made of. What matters is whether the result is what the name promises, not how many things the body does.
+
+A construct that does more than its name says mixes two concepts. Callers can't have one without the other, and nothing at the call site shows that the second is there. Separate those, and compose them in the construct whose concept includes both. Don't push the composition out to every call site, where a caller can leave out a part that the concept needs.
+
+```swift
+// AVOID: A link to a page is one concept and tracking is another, but this
+// name only promises the link.
+extension Link {
+    init(_ page: Page) {
+        self.init(page.title, destination: page.url, campaign: page.campaign)
+    }
+}
+```
+
+```swift
+// PREFER: The link and the tracking are separate. A promotion is by definition
+// a tracked link, so it composes them, and its callers don't have to.
+extension Link {
+    init(_ page: Page) {
+        self.init(page.title, destination: page.url)
+    }
+}
+
+struct Promotion: Content {
+    var page: Page
+
+    var body: some Content {
+        Link(page)
+            .tracking(page.campaign)
+    }
+}
+```
+
 ## Return opaque types from modifiers
 
 Public modifier methods return `some Protocol`, not concrete wrapper types such as `ModifiedContent`. The concrete type is an implementation detail; exposing it freezes it into the API.
