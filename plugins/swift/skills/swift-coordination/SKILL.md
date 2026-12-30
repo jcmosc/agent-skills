@@ -94,7 +94,7 @@ Create the stage's workspaces now, not while it's queued, and start an agent in 
 
 Read the code as it is now and check that the stage's purpose still makes sense. State the problem in each repository's own terms: what happens, what should happen, and how to see the difference.
 
-Then make the stage's decisions and record them. Bring public API design, and anything else the user would want to choose, to them as options with a recommendation. Decide the rest yourself, but [clear each decision with the user](#keep-context-with-its-stage) before recording it. If there's one natural solution, say so instead of inventing alternatives.
+Then make the stage's decisions and record them. Bring public API design, and anything else the user would want to choose, to them as options with a recommendation. Decide the rest yourself, but [clear each decision with the user](#keep-context-with-its-stage) before recording it. If there's one natural solution, say so instead of inventing alternatives. A problem that the related packages already solve one way has one natural solution: follow that pattern, such as how another setting is read or another type conforms, and mention it, rather than offering options.
 
 ### Execute
 
