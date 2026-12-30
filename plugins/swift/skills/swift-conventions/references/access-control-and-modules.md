@@ -6,7 +6,7 @@ Access levels and module boundaries are how the codebase states what clients may
 
 Question every `public` declaration. Keep implementation types internal unless a client needs them. Make helpers `private` or `fileprivate`. This includes the underscored modifier that several public modifiers share, such as `_contribute(_:)`, which belongs in the same file as them. If another file needs the helper, that usually means its concept is missing a proper API. Remove `package` and `public` modifiers that nothing outside the scope uses.
 
-Keep a public accessor and its private implementing type adjacent, with the implementation as a private nested type.
+Keep a public accessor and its private implementing type adjacent, with the implementation as a private nested type. A file that declares several accessors interleaves them, each followed by its own implementation, rather than listing every accessor before every implementation. Hold every file of the same kind to this, so that no family of files follows a pattern of its own.
 
 ```swift
 extension Palette {
