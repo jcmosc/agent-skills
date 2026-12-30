@@ -75,6 +75,30 @@ extension Gauge {
 }
 ```
 
+## Model what something is apart from what it's used for
+
+A type that represents a thing is complete and makes sense without knowing who reads it. What one use case needs from it, such as a key to merge by, belongs to that use case, which derives its own values from the representation. When one type does both, it ends up with fields that are empty until a later step, names taken from its consumer, and parts left out because the first consumer didn't need them.
+
+```swift
+// AVOID: A parsed recipe step that is really an entry of the shopping list.
+struct RecipeStep {
+    var shoppingItem: String
+    var quantityToBuy = 0.0  // Filled in once all recipes are read.
+}
+```
+
+```swift
+// PREFER: The recipe says what the recipe says, and the shopping list works out what it needs.
+struct RecipeStep {
+    var instruction: String
+    var ingredients: [Ingredient]
+}
+
+extension ShoppingList {
+    init(_ recipes: [Recipe]) { ... }
+}
+```
+
 ## Deduplication is a means, not a goal
 
 Share code only when it represents the same concept, not just when it looks alike. Extract shared code once it has a meaningful name, a single owner, and a reason to change that all its users share. Accept some repeated conversion, validation, or setup at a boundary when that keeps each side self-contained. Don't add a module or type only to share a few lines of setup between otherwise independent targets, such as several executables that each configure the same library slightly differently.
