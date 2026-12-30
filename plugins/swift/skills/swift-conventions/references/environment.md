@@ -85,6 +85,33 @@ extension EnvironmentValues {
 }
 ```
 
+## Name a derived value for what it holds
+
+A computed environment property that derives a value from stored ones, such as a setting with its fallback applied, is named for what its readers get, like any other environment value. Words that describe how it was derived, such as `resolved`, `effective` or `computed`, say nothing to the reader, and `resolved` also suggests the concrete form that `resolve(in:)` returns, which an environment value isn't. When the plain name belongs to the stored setting, name the derived value for what the reader needs, often a group of values in a type of its own.
+
+```swift
+// AVOID: The name describes the fallback, not what the reader gets.
+extension EnvironmentValues {
+    @Entry var rowHighlightStyle: HighlightStyle? = nil
+
+    var resolvedRowHighlightStyle: HighlightStyle {
+        rowHighlightStyle ?? highlightStyle ?? .fill
+    }
+}
+```
+
+```swift
+// PREFER: The derived value is named for what it holds: everything a row needs
+// to show its states.
+extension EnvironmentValues {
+    @Entry var rowHighlightStyle: HighlightStyle? = nil
+
+    var rowStateStyles: Row.StateStyles {
+        Row.StateStyles(highlight: rowHighlightStyle ?? highlightStyle ?? .fill, ...)
+    }
+}
+```
+
 ## Construct providers only where you set them
 
 Create an environment-configurable provider only at the point where its environment value is set. Everywhere else, read it from the environment. Put the behavior inside the provider, not in accessor or glue code around it.
