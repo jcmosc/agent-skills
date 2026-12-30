@@ -1,25 +1,36 @@
 # API Surface
 
-Every member of an API is a commitment: it has to be documented, kept consistent with its siblings, and supported. Keep the surface as small as the real use cases allow, and give each concept exactly one way to be expressed.
+Every member of an API is a commitment: it has to be documented, kept consistent with its siblings, and supported. Keep the surface small, and give each concept exactly one way to be expressed.
 
-## Don't add API until it's needed
+## Grow by addition, not modification
 
-Don't add parameters, options, override levels, protocols, or convenience initializers for needs that don't exist yet. Remove options that nothing uses, even if a library you are modeling has them.
+Design an API so that foreseeable functionality arrives as a new noun, such as a type, modifier or module, and goes away by deleting that noun. Something separate affects only the code that uses it, but a change to an existing noun reaches everything that creates, reads or handles it.
+
+That also decides what to build now. For functionality that nothing uses yet, ask what adding it later would do:
+
+- **Add a new noun.** Leave it out until something needs it, because waiting costs nothing. If it already exists and nothing uses it, remove it.
+- **Modify an existing noun.** Look for a design that turns it into an addition. If there isn't one, because the functionality is part of what the noun is, include it from the start.
+
+Foreseeable functionality follows from what the noun represents. A need that someone might conceivably have one day isn't foreseeable, so it doesn't justify a parameter or an option.
 
 ```swift
-// AVOID: Three levels of override for a value that has one real
-// customization point.
-extension EnvironmentValues {
-    @Entry var defaultControlMetrics: any ControlMetrics = StandardControlMetrics()
-    @Entry var controlMetrics: (any ControlMetrics)? = nil
-    @Entry var buttonMetrics: (any ControlMetrics)? = nil
+// AVOID: A column's default value is part of the column, so adding it later
+// changes `Column` and all the code that creates, compares or writes one.
+public struct Column {
+    public var name: String
+    // TODO: default value
 }
+
+// AVOID: Nothing uses indexes yet, and they can be added later without
+// touching `Column`.
+public struct Index { ... }
 ```
 
 ```swift
-// PREFER: One override that falls back to the default when unset.
-extension EnvironmentValues {
-    @Entry var controlMetrics: (any ControlMetrics)? = nil
+// PREFER: `Column` is complete, and `Index` waits until it's needed.
+public struct Column {
+    public var name: String
+    public var defaultValue: Value?
 }
 ```
 
